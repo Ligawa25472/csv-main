@@ -72,7 +72,7 @@
 }
 .footer-cta-text h3 { margin: 0 0 var(--spacing-1); font-size: 1.125rem; color: var(--white); }
 .footer-cta-text p { margin: 0; color: rgba(255, 255, 255, 0.82); font-size: 0.9375rem; line-height: 1.6; }
-.footer-cta-button {
+.footer a.footer-cta-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 52px; padding: 0.875rem 1.75rem;
   background: var(--white); color: var(--brand);
@@ -81,8 +81,8 @@
   cursor: pointer; position: relative; z-index: 1;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
-.footer-cta-button:hover { background: var(--brand-100); color: var(--brand-dark); text-decoration: none; }
-.footer-cta-button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.footer a.footer-cta-button:hover { background: var(--brand-100); color: var(--brand-dark); text-decoration: none; }
+.footer a.footer-cta-button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 
 /* ---- Credentials strip ---- */
 .footer-credentials {
@@ -140,11 +140,11 @@
     margin-top: var(--spacing-10);
     padding: var(--spacing-6) 0;
   }
-  .footer-cta-button { width: auto; max-width: 100%; }
+  .footer a.footer-cta-button { width: auto; max-width: 100%; }
   .credentials-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .footer-col li a { font-size: 0.875rem; }
   /* Width stays auto so the fixed WhatsApp button cannot cover its right edge */
-  .footer-cta-button { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .footer a.footer-cta-button { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
