@@ -4,7 +4,7 @@
       <div class="logo-section">
         <a routerLink="/home" class="logo-link" aria-label="MNA Accounting Ltd — home">
           <img src="/images/mna-logo.svg" alt="MNA Accounting Ltd" class="site-logo site-logo--header" width="261" height="261" />
-        </a>
+        <span class="logo-wordmark"><strong>MNA</strong><small>Accounting Ltd</small></span></a>
       </div>
 
       <nav class="nav-desktop">
@@ -13,6 +13,7 @@
         <div class="dropdown" [class.active]="isDropdownOpen('business')" [class.suppressed]="isDropdownSuppressed('business')" (mouseleave)="clearSuppressed('business')" (focusout)="onDropdownFocusOut('business', $event)">
           <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-controls="business-menu" [attr.aria-expanded]="isDropdownOpen('business')" (click)="toggleDropdown('business', $event)">Business Services <app-icon name="chevronDown"></app-icon></button>
           <div class="dropdown-menu" id="business-menu" aria-label="Business services">
+            <a routerLink="/business" (click)="closeDropdown()" class="dropdown-featured">All business services <span>Overview &amp; who we help</span></a>
             <a routerLink="/business/corporation-tax" (click)="closeDropdown()">Corporation Tax</a>
             <a routerLink="/business/vat-returns" (click)="closeDropdown()">VAT Returns</a>
             <a routerLink="/business/payroll-cis" (click)="closeDropdown()">Payroll & CIS</a>
@@ -28,6 +29,7 @@
         <div class="dropdown" [class.active]="isDropdownOpen('personal')" [class.suppressed]="isDropdownSuppressed('personal')" (mouseleave)="clearSuppressed('personal')" (focusout)="onDropdownFocusOut('personal', $event)">
           <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-controls="personal-menu" [attr.aria-expanded]="isDropdownOpen('personal')" (click)="toggleDropdown('personal', $event)">Personal Services <app-icon name="chevronDown"></app-icon></button>
           <div class="dropdown-menu" id="personal-menu" aria-label="Personal services">
+              <a routerLink="/personal" (click)="closeDropdown()" class="dropdown-featured">All personal services <span>Overview &amp; who we help</span></a>
               <a routerLink="/personal/self-assessment" (click)="closeDropdown()">Self Assessment</a>
             <a routerLink="/personal/capital-gains-tax" (click)="closeDropdown()">Capital Gains Tax</a>
             <a routerLink="/personal/tax-planning" (click)="closeDropdown()">Personal Tax Planning</a>
@@ -39,7 +41,8 @@
       </nav>
 
       <div class="header-cta">
-        <a href="tel:07551551717" class="phone-number">Call 07551551717</a>
+        <a href="tel:07551551717" class="phone-number">07551 551717</a>
+        <a routerLink="/book-consultation" class="header-book-btn">Book free consultation</a>
         <a href="tel:07551551717" class="phone-icon-link" aria-label="Call MNA Accounting"><app-icon name="phone"></app-icon></a>
         <button type="button" class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-controls="mobile-nav" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"><app-icon name="menu"></app-icon></button>
       </div>
@@ -96,6 +99,7 @@
         <a routerLink="/personal/making-tax-digital" routerLinkActive="active" (click)="closeMenu()">Making Tax Digital MTD</a>
       </div>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a routerLink="/book-consultation" class="mobile-book-btn" (click)="closeMenu()">Book free consultation</a>
     </nav>
   </div>
 </header>

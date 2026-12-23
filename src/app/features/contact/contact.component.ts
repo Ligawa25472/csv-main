@@ -24,11 +24,8 @@ interface ContactApiResponse {
 export class ContactComponent {
   site = SITE;
 
-  contactForm: Record<ContactField, string> = {
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
+  contactForm: Record<ContactField, string> & { service: string } = {
+    name: '', email: '', phone: '', message: '', service: '',
   };
 
   isSubmitting = false;
@@ -61,9 +58,7 @@ export class ContactComponent {
           ? null
           : 'Please enter a valid email address, e.g. you@example.co.uk.';
       case 'phone': {
-        if (!value) {
-          return 'Please enter your phone number.';
-        }
+        if (!value) return null; // phone is optional
         const digits = value.replace(/\D/g, '');
         return digits.length >= 10 && digits.length <= 15
           ? null
@@ -113,7 +108,7 @@ export class ContactComponent {
           name: this.contactForm.name.trim(),
           email: this.contactForm.email.trim(),
           phone: this.contactForm.phone.trim(),
-          message: this.contactForm.message.trim(),
+          message: (this.contactForm.service ? '['+this.contactForm.service+'] ' : '') + this.contactForm.message.trim(),
         }),
       });
 
@@ -154,7 +149,7 @@ export class ContactComponent {
   }
 
   resetForm(): void {
-    this.contactForm = { name: '', email: '', phone: '', message: '' };
+    this.contactForm = { name: '', email: '', phone: '', message: '', service: '' };
     this.touched = { name: false, email: false, phone: false, message: false };
     this.submitAttempted = false;
   }
