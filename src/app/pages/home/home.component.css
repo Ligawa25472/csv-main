@@ -995,3 +995,21 @@
   .service-card, .benefit-card, .credential-item, .review-panel { padding: var(--spacing-6); }
   .cta-primary, .cta-secondary { min-height: 48px; }
 }
+
+/* Mobile enhancement pass */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--spacing-5); }
+  .hero { padding: 2.5rem 0; }
+  .hero-content { padding: 0; max-width: 100%; }
+  .hero h1 { font-size: 1.875rem; }
+  .value-prop { padding: var(--spacing-4); }
+  .services, .benefits, .consultation, .areas, .cta-section,
+  .credentials-section, .reviews-section { padding: 2.5rem 0; }
+  .hero-buttons { align-items: stretch; }
+  .hero-buttons .cta-primary, .hero-buttons .cta-secondary,
+  .consultation-button { width: 100%; max-width: 100%; justify-content: center; text-align: center; }
+  .section-subtitle { margin-bottom: var(--spacing-6); }
+  .benefits-grid { margin-top: var(--spacing-6); }
+  .areas-content { gap: var(--spacing-6); }
+  .review-panel { padding: var(--spacing-5); }
+}

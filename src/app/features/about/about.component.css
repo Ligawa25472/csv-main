@@ -626,3 +626,19 @@
   .value-card, .client-card, .qualification-card, .testimonial-card, .mission-card { padding: var(--spacing-6); }
   .cta-primary, .cta-secondary { min-height: 48px; }
 }
+
+/* Mobile enhancement pass */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--spacing-5); }
+  .main-content, .story-section, .team-section, .values-section, .clients-section,
+  .testimonials-section, .qualifications-section, .reviews-section,
+  .cta-section { padding: 2.5rem 0; }
+  .aat-section { padding: var(--spacing-5); }
+  .section-header { margin-bottom: var(--spacing-6); }
+  .section-subtitle { margin-bottom: var(--spacing-6); }
+  .cta-buttons { align-items: stretch; }
+  .cta-buttons a, .cta-buttons .cta-primary, .cta-buttons .cta-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 100%; text-align: center;
+  }
+}
