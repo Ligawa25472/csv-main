@@ -8,6 +8,11 @@
         consultation and discover how we can help your business thrive.
       </p>
     </div>
+    <div class="hero-aside">
+      <div><span>Call us</span><a [href]="site.phoneHref">{{ site.phone }}</a></div>
+      <div><span>Email</span><a [href]="'mailto:' + site.email">{{ site.email }}</a></div>
+      <div><span>Opening hours</span><strong>{{ site.openingHours }}</strong></div>
+    </div>
   </div>
 </section>
 
@@ -39,7 +44,7 @@
       <div class="form-info">
         <h2>Send Us a Message</h2>
         <p>
-          Fill out the form below and we'll get back to you as soon as possible.
+          Fill out the form and we'll get back to you as soon as possible.
           We're here to help with all your accounting needs.
         </p>
 
@@ -48,6 +53,13 @@
             <strong>Quick Response</strong>
             <p>We typically respond within 24 hours</p>
           </div>
+        </div>
+
+        <div class="direct-contact">
+          <strong>Prefer to talk?</strong>
+          <p>Call <a [href]="site.phoneHref">{{ site.phone }}</a> or email
+            <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+            ({{ site.openingHours }}).</p>
         </div>
       </div>
 

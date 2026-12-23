@@ -352,13 +352,27 @@ button {
 .btn-lg { min-height: 52px; padding: 0.875rem 1.75rem; font-size: 1rem; }
 .btn-block { width: 100%; display: flex; }
 .btn svg, .cta-primary svg, .cta-secondary svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* Icon blow-up guard: app-icon's inner SVG is width/height 100% of its
+   host, so the host must always carry an explicit size. In buttons it
+   is 18px regardless of any display/font-size a page class sets on it
+   (a display:inline host once let the hero phone icon fill the hero).
+   Page classes with higher specificity can still size icons larger. */
+.btn app-icon, .cta-primary app-icon, .cta-secondary app-icon,
+.btn-primary app-icon, .btn-secondary app-icon {
+  width: 18px; height: 18px; flex: none;
+}
+app-icon { flex: none; }
 
 /* ---------- Layout ---------- */
+/* Single source of truth for page edges: every section, header and
+   footer aligns to this container. Sections must not add their own
+   horizontal padding on top of it (that double-insets content and
+   throws it out of line with the header/footer, worst at 1024-1280). */
 .container {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--spacing-5);
+  padding: 0 var(--spacing-6);
 }
 @media (min-width: 768px) { .container { padding: 0 var(--spacing-8); } }
 
@@ -644,11 +658,10 @@ button {
   gap: var(--spacing-10);
   grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
   align-items: start;
-  margin-bottom: var(--spacing-12);
 }
 .footer-brand { display: grid; gap: var(--spacing-5); }
 .footer-logo { display: flex; align-items: center; gap: var(--spacing-3); }
-.footer-logo img { width: 48px; height: 48px; object-fit: contain; }
+.footer-logo img { object-fit: contain; } /* size comes from .site-logo--footer */
 .footer-logo span { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; color: var(--white); }
 .footer-blurb, .footer-blurb-small, .footer-cta-copy { color: rgba(255, 255, 255, 0.82); margin: 0; }
 .footer-blurb { max-width: 38ch; }
@@ -688,15 +701,7 @@ button {
 .footer-contact-cards { display: grid; gap: var(--spacing-4); }
 .footer-cta-panel { display: grid; gap: var(--spacing-4); justify-items: start; }
 .footer-cta-title { margin: 0; color: var(--white); }
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-4);
-  padding-top: var(--spacing-6);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
+.footer-bottom { display: block; } /* credentials strip over copyright, stacked */
 .footer-bottom p { margin: 0; color: rgba(255, 255, 255, 0.75); font-size: 0.875rem; }
 .footer-legal-links a { color: rgba(255, 255, 255, 0.82); }
 .footer-legal-links a:hover { color: var(--white); }

@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   benefits = [
     {
-      icon: 'dollarSign',
+      icon: 'pound',
       title: '40% Lower Fees',
       description: 'On average, we charge 40% less than other accountants',
     },
