@@ -1,5 +1,6 @@
 import { Component, HostListener, OnDestroy } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
@@ -11,6 +12,13 @@ import { IconComponent } from '../icon/icon.component';
   styleUrls: ['./header.component.css'],
 })
 export class HeaderComponent implements OnDestroy {
+  private routerSub;
+  constructor(private router: Router) {
+    this.routerSub = this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => {
+      if (this.activeDropdown) this.suppressedDropdown = this.activeDropdown;
+      this.activeDropdown = null;
+    });
+  }
   isMenuOpen = false;
   activeDropdown: string | null = null;
   // Menu the user explicitly closed while still hovering/focused, so the
@@ -63,8 +71,10 @@ export class HeaderComponent implements OnDestroy {
   }
 
   closeDropdown() {
+    // Suppress hover/focus reopening until pointer leaves, so the menu
+    // does not stay open over the destination page hero.
+    if (this.activeDropdown) this.suppressedDropdown = this.activeDropdown;
     this.activeDropdown = null;
-    this.suppressedDropdown = null;
   }
 
   closeMenu(returnFocus = false) {
@@ -118,6 +128,7 @@ export class HeaderComponent implements OnDestroy {
   }
 
   ngOnDestroy() {
+    this.routerSub?.unsubscribe();
     if (typeof document !== 'undefined' && document && document.body) {
       document.body.classList.remove('no-scroll');
     }

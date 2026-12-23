@@ -38,11 +38,11 @@ import { Error500Component } from './pages/error-500/error-500.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent },
-  { path: 'about', component: AboutComponent },
-  { path: 'contact', component: ContactComponent },
-  { path: 'book-consultation', component: BookConsultationComponent },
-  { path: 'faq', component: FaqComponent },
+  { path: 'home', component: HomeComponent, title: 'Accountants in Birmingham | MNA Accounting' },
+  { path: 'about', component: AboutComponent, title: 'About Us | MNA Accounting' },
+  { path: 'contact', component: ContactComponent, title: 'Contact Us | MNA Accounting' },
+  { path: 'book-consultation', component: BookConsultationComponent, title: 'Book a Free Consultation | MNA Accounting' },
+  { path: 'faq', component: FaqComponent, title: 'FAQs | MNA Accounting' },
 
   // Admin Routes
   { path: 'admin/login', component: LoginComponent },
@@ -50,26 +50,26 @@ export const routes: Routes = [
   { path: 'admin/dashboard', component: DashboardComponent },
 
   // Business Services Routes
-  { path: 'business', component: BusinessServicesComponent },
-  { path: 'business/corporation-tax', component: CorporationTaxComponent },
-  { path: 'business/vat-returns', component: VatReturnsComponent },
-  { path: 'business/payroll-cis', component: PayrollCisComponent },
-  { path: 'business/bookkeeping', component: BookkeepingComponent },
-  { path: 'business/year-end-accounts', component: YearEndAccountsComponent },
+  { path: 'business', component: BusinessServicesComponent, title: 'Business Services | MNA Accounting' },
+  { path: 'business/corporation-tax', component: CorporationTaxComponent, title: 'Corporation Tax Accountants | MNA Accounting' },
+  { path: 'business/vat-returns', component: VatReturnsComponent, title: 'VAT Returns | MNA Accounting' },
+  { path: 'business/payroll-cis', component: PayrollCisComponent, title: 'Payroll & CIS | MNA Accounting' },
+  { path: 'business/bookkeeping', component: BookkeepingComponent, title: 'Bookkeeping Services | MNA Accounting' },
+  { path: 'business/year-end-accounts', component: YearEndAccountsComponent, title: 'Year End Accounts | MNA Accounting' },
   {
     path: 'business/management-accounts',
-    component: ManagementAccountsComponent,
+    component: ManagementAccountsComponent, title: 'Management Accounts | MNA Accounting',
   },
-  { path: 'business/tax-planning', component: BusinessTaxPlanningComponent },
-  { path: 'business/companies-house', component: CompaniesHouseComponent },
+  { path: 'business/tax-planning', component: BusinessTaxPlanningComponent, title: 'Business Tax Planning | MNA Accounting' },
+  { path: 'business/companies-house', component: CompaniesHouseComponent, title: 'Companies House Director Verification | MNA Accounting' },
 
   // Personal Services Routes
-  { path: 'personal', component: PersonalServicesComponent },
-  { path: 'personal/self-assessment', component: SelfAssessmentComponent },
-  { path: 'personal/capital-gains-tax', component: CapitalGainsTaxComponent },
-  { path: 'personal/tax-planning', component: PersonalTaxPlanningComponent },
-  { path: 'personal/cis', component: PersonalCisComponent },
-  { path: 'personal/making-tax-digital', component: MakingTaxDigitalComponent },
+  { path: 'personal', component: PersonalServicesComponent, title: 'Personal Tax Services | MNA Accounting' },
+  { path: 'personal/self-assessment', component: SelfAssessmentComponent, title: 'Self Assessment Accountants | MNA Accounting' },
+  { path: 'personal/capital-gains-tax', component: CapitalGainsTaxComponent, title: 'Capital Gains Tax | MNA Accounting' },
+  { path: 'personal/tax-planning', component: PersonalTaxPlanningComponent, title: 'Personal Tax Planning | MNA Accounting' },
+  { path: 'personal/cis', component: PersonalCisComponent, title: 'CIS Refunds | MNA Accounting' },
+  { path: 'personal/making-tax-digital', component: MakingTaxDigitalComponent, title: 'Making Tax Digital | MNA Accounting' },
 
   // Error Routes
   { path: 'error/403', component: Error403Component },

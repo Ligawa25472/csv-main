@@ -1,11 +1,13 @@
 <!-- Hero Section -->
 <section class="hero">
   <div class="container">
+      <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=80&auto=format&fit=crop" alt="Planning business finances on a laptop" fetchpriority="high" /><figcaption><strong>AAT Licensed</strong><span>AML supervised · Companies House authorised</span></figcaption></figure>
     <div class="hero-content">
-      <h1>Book Your Free Consultation</h1>
+      <h1>Request your free consultation</h1>
       <p class="hero-subtitle">
-        Schedule a no-obligation consultation with our expert accountants. We&apos;ll discuss your business needs and help you find the perfect solution.
+        Request a no-obligation consultation with our expert accountants. We&apos;ll discuss your business needs and help you find the perfect solution.
       </p>
+      <div class="cta-buttons hero-cta-row"><a routerLink="/book-consultation" class="cta-primary">Book free consultation</a><a href="tel:07551551717" class="cta-secondary">Call 07551 551717</a></div>
     </div>
     <div class="hero-aside">
       <div><span>Call us</span><a [href]="site.phoneHref">{{ site.phone }}</a></div>
@@ -18,6 +20,7 @@
 <!-- Benefits Section -->
 <section class="benefits-section">
   <div class="container">
+      <figure class="visual-banner visual-banner--wide"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=80&auto=format&fit=crop" alt="Professional adviser working with a client" loading="lazy" /><figcaption>Professional adviser working with a client</figcaption></figure>
     <div class="benefits-grid">
       <div class="benefit-card">
         <div class="benefit-icon">
@@ -54,6 +57,7 @@
 <!-- Booking Form Section -->
 <section class="booking-section">
   <div class="container">
+      <figure class="visual-banner visual-banner--right"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80&auto=format&fit=crop" alt="Handshake after agreeing next steps" loading="lazy" /><figcaption>Handshake after agreeing next steps</figcaption></figure>
     <div class="booking-layout">
       <div class="booking-info">
         <h2>Schedule Your Consultation</h2>
@@ -81,6 +85,7 @@
           </ul>
         </div>
 
+        <div class="what-happens-next"><h3>What happens next?</h3><ol><li>Send your preferred date and time (UK format, 24-hour clock).</li><li>We confirm within one working day.</li><li>Meet by video, phone or in person in Birmingham — 30 minutes, no obligation.</li></ol></div>
         <div class="direct-contact">
           <strong>Prefer to talk?</strong>
           <p>Call <a [href]="site.phoneHref">{{ site.phone }}</a> or email
@@ -213,7 +218,7 @@
             <div class="form-group">
               <label for="preferredDate">Preferred Date *</label>
               <input
-                type="date"
+                type="date" lang="en-GB"
                 lang="en-GB"
                 id="preferredDate"
                 name="preferredDate"
@@ -324,6 +329,7 @@
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
+      <figure class="visual-banner visual-banner--left"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1200&q=80&auto=format&fit=crop" alt="Tax documents and calculator on a desk" loading="lazy" /><figcaption>Tax documents and calculator on a desk</figcaption></figure>
     <div class="cta-content">
       <h2>Can&apos;t Find a Suitable Time?</h2>
       <p>
