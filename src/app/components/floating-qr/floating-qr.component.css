@@ -16,8 +16,8 @@
 .whatsapp-link {
   position: relative;
   z-index: 1;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: #1faa55;
   color: var(--white);
@@ -27,7 +27,7 @@
   box-shadow: var(--shadow-md);
   transition: background-color var(--transition-fast);
 }
-.whatsapp-link svg { width: 30px; height: 30px; display: block; }
+.whatsapp-link svg { width: 25px; height: 25px; display: block; }
 .whatsapp-link:hover { background: #178a45; color: var(--white); text-decoration: none; }
 .whatsapp-link:active { background: #12703a; }
 
@@ -36,7 +36,7 @@
 
 /* Optional QR toggle, larger screens only */
 .qr-open-btn {
-  width: 56px; /* same width as the WhatsApp circle: stack edges line up */
+  width: 48px; /* same width as the WhatsApp circle: stack edges line up */
   min-height: 36px;
   padding: 0.4rem 0;
   border: none;
