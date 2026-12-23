@@ -109,21 +109,17 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: var(--spacing-6);
+  gap: 2.75rem 2.5rem;
   margin-top: 3rem;
 }
 
 .service-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-6);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   text-align: left;
-  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
-}
-
-.service-card:hover {
-  border-color: rgba(26, 42, 58, 0.3);
+  box-shadow: none;
 }
 
 .service-icon {
@@ -196,11 +192,13 @@
 }
 
 .highlight-card {
-  background: var(--white);
-  border: 1px solid rgba(26, 42, 58, 0.2);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-8);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem 0 0;
   text-align: left;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
 }
 
 .highlight-icon {
@@ -253,16 +251,16 @@
 .credentials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: var(--spacing-6);
+  gap: 2.75rem 2.5rem;
 }
 
 .credential-item {
-  background: var(--white);
-  padding: var(--spacing-6);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
   text-align: left;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  box-shadow: none;
 }
 .credential-icon {
   width: 48px;
@@ -325,7 +323,7 @@
   font-weight: 600;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   font-size: 1rem;
 }
 
@@ -341,7 +339,7 @@
 .cta-secondary {
   background: transparent;
   color: var(--white);
-  border: 2px solid var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 .cta-secondary:hover {
@@ -358,7 +356,8 @@
   .hero h1 { font-size: 2rem; }
   .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
   section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
-  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .service-card, .software-card { padding: 0; }
+  .highlight-card, .aside-card { padding: 1.5rem 0 0; }
   .cta-primary, .cta-secondary, .btn { min-height: 48px; }
   .cta-buttons { align-items: stretch; }
   .cta-buttons a { max-width: none; }
@@ -369,8 +368,9 @@
   .benefits-content, .cis-content { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 768px) {
-  .planning-area-card, .frequency-card, .report-card, .info-card, .scheme-card,
-  .account-type-card, .benefits-card, .stats-card, .info-panel, .cta-panel {
-    padding: var(--spacing-5);
-  }
+  .planning-area-card, .frequency-card, .report-card, .scheme-card,
+  .account-type-card { padding: 0; }
+  .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
+  .benefits-card { padding: 2.5rem 0 0; }
+  .cta-panel { padding: 2rem 0 0; }
 }

@@ -158,19 +158,23 @@ const ICONS: IconPaths = {
     `
       :host {
         display: inline-flex;
+        flex: none;
+        width: 1em;
+        height: 1em;
         line-height: 0;
         vertical-align: middle;
       }
 
       .icon-svg {
         display: inline-flex;
-        width: 1em;
-        height: 1em;
+        width: 100%;
+        height: 100%;
       }
 
       :host ::ng-deep svg {
-        width: 1em;
-        height: 1em;
+        display: block;
+        width: 100%;
+        height: 100%;
         stroke-width: 2;
       }
     `,

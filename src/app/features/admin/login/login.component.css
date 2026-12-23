@@ -1,4 +1,4 @@
-/* Admin login — plain navy on light grey, bordered white card. */
+/* Admin login — plain navy form directly on light grey, no card frame. */
 
 .login-container {
   min-height: 100vh;
@@ -12,21 +12,20 @@
 }
 
 .login-card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(26, 42, 58, 0.05);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   width: 100%;
   max-width: 400px;
   box-sizing: border-box;
-  padding: 2rem;
+  padding: 0;
 }
 
 .login-header {
   text-align: left;
   margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
 }
 
 .login-header h1 {
@@ -55,9 +54,7 @@
   background: #fef2f2;
   color: #991b1b;
   padding: 0.75rem 1rem;
-  border: 1px solid #f3c2c2;
-  border-left: 3px solid #b91c1c;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 0.9375rem;
   line-height: 1.55;
 }
@@ -172,7 +169,7 @@
 
 @media (max-width: 480px) {
   .login-card {
-    padding: 1.5rem 1.25rem;
+    padding: 0;
   }
 
   .login-header h1 {

@@ -111,29 +111,21 @@
 /* Accordion Wrapper */
 .accordion-wrapper {
   display: grid;
-  gap: var(--spacing-3);
+  gap: 0;
+  border-top: 1px solid var(--hairline);
 }
 
 .accordion-item {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
-}
-
-.accordion-item:hover {
-  border-color: var(--line-strong);
-}
-
-.accordion-item.open {
-  border-color: var(--line-strong);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
 }
 
 /* Accordion Trigger (Question) */
 .accordion-trigger {
   width: 100%;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 0;
   min-height: 56px;
   background: transparent;
   border: none;
@@ -149,18 +141,9 @@
   z-index: 1;
 }
 
-.accordion-trigger:hover {
-  background: rgba(26, 42, 58, 0.04);
-}
-
-.accordion-item.open .accordion-trigger {
-  background: rgba(26, 42, 58, 0.05);
-}
-
 .accordion-trigger:focus-visible {
   outline: 2px solid var(--brand);
-  outline-offset: -2px;
-  background: rgba(26, 42, 58, 0.08);
+  outline-offset: 2px;
 }
 
 .accordion-question {
@@ -203,7 +186,7 @@
 }
 
 .accordion-body {
-  padding: 0 1.5rem 1.25rem;
+  padding: 0 2rem 1.25rem 0;
   color: var(--body);
   line-height: 1.8;
   font-size: 1rem;
@@ -298,7 +281,7 @@
 .cta-secondary {
   background: transparent;
   color: white;
-  border: 2px solid white;
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 .cta-secondary:hover {
@@ -329,11 +312,11 @@
   }
 
   .accordion-trigger {
-    padding: 1.25rem;
+    padding: 1.25rem 0;
   }
 
   .accordion-body {
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 0 1.25rem;
   }
 
   .accordion-question {

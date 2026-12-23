@@ -67,16 +67,15 @@
 .btn-primary {
   background: var(--brand);
   color: #fff;
-  border: 1px solid var(--brand);
+  border: none;
 }
 
 .btn-primary:hover {
   background: var(--brand-dark);
-  border-color: var(--brand-dark);
 }
 
 .btn-secondary {
-  background: #fff;
+  background: transparent;
   color: var(--brand);
   border: 1px solid var(--line-strong);
 }
@@ -104,8 +103,8 @@
 }
 
 .code {
-  background: var(--surface-light);
-  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border: none;
   padding: 0.125rem 0.4375rem;
   border-radius: 4px;
   font-family: var(--font-mono);

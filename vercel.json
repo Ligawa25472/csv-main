@@ -10,8 +10,28 @@
       "destination": "/api/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/)(?!.*\\.[a-zA-Z0-9]{1,10}$).*)",
       "destination": "/index.csr.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/((?!api/)(?!.*\\.[a-zA-Z0-9]{1,10}$).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/:file-:hash.:ext(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

@@ -104,20 +104,16 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
-  gap: 2rem;
+  gap: 2.75rem 2.5rem;
 }
 
 .service-card {
-  background: white;
-  padding: 2rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
   text-align: left;
-}
-
-.service-card:hover {
-  border-color: var(--line-strong);
+  box-shadow: none;
 }
 
 .service-icon {
@@ -155,21 +151,17 @@
 .account-types-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
-  gap: 2.5rem;
+  gap: 3rem;
   margin-top: 3rem;
 }
 
 .account-type-card {
-  background: white;
-  padding: 2.5rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
   text-align: left;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.account-type-card:hover {
-  border-color: var(--line-strong);
+  box-shadow: none;
 }
 
 .account-type-header {
@@ -234,7 +226,7 @@
 .timeline {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: 2rem;
+  gap: 2.5rem;
   margin-top: 3rem;
 }
 
@@ -243,21 +235,21 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.5rem;
+  padding: 0;
 }
 
 .timeline-number {
-  width: 60px;
-  height: 60px;
-  background: var(--brand);
-  color: white;
-  border-radius: 50%;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--brand);
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .timeline-content h3 {
@@ -324,12 +316,14 @@
 }
 
 .highlight-card {
-  background: white;
-  padding: 2rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
+  background: transparent;
+  padding: 1.5rem 0 0;
+  border-radius: 0;
+  border: none;
   text-align: left;
   width: 100%;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
 }
 
 .highlight-icon {
@@ -400,7 +394,7 @@
   background: transparent;
   color: white;
   padding: 0.875rem 1.75rem;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-sm);
   font-size: 1rem;
   font-weight: 600;
@@ -494,7 +488,8 @@
   .hero h1 { font-size: 2rem; }
   .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
   section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
-  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .service-card, .software-card { padding: 0; }
+  .highlight-card, .aside-card { padding: 1.5rem 0 0; }
   .cta-primary, .cta-secondary, .btn { min-height: 48px; }
   .cta-buttons { align-items: stretch; }
   .cta-buttons a { max-width: none; }
@@ -505,8 +500,9 @@
   .benefits-content, .cis-content { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 768px) {
-  .planning-area-card, .frequency-card, .report-card, .info-card, .scheme-card,
-  .account-type-card, .benefits-card, .stats-card, .info-panel, .cta-panel {
-    padding: var(--spacing-5);
-  }
+  .planning-area-card, .frequency-card, .report-card, .scheme-card,
+  .account-type-card { padding: 0; }
+  .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
+  .benefits-card { padding: 2.5rem 0 0; }
+  .cta-panel { padding: 2rem 0 0; }
 }
