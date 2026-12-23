@@ -1054,3 +1054,53 @@ a,button{position:relative;z-index:2;cursor:pointer}
 @media(hover:none){
  .service-card:hover,.benefit-card:hover,.feature-card:hover,.visual-banner:hover img,.cta-primary:hover,.btn-primary:hover{transform:none!important}
 }
+
+/* Responsive optimisation: 360/375/430 mobile, 768 tablet, 1024, desktop */
+img{max-width:100%;height:auto}
+.container{max-width:min(1240px,100%)}
+a,button,.service-link,.dropdown-menu a,.footer a{min-height:44px}
+.footer-social a,.social-link .social-icon{min-height:38px}
+input,select,textarea{font-size:16px!important} /* prevents iOS focus zoom */
+@media(max-width:1024px){
+ .services-grid,.benefits-grid,.features-grid,.feature-grid,.clients-grid,.qualifications-grid,.credentials-grid,.areas-grid,.info-grid,.account-types-grid,.contact-methods-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2rem!important}
+ .hero .container{gap:2rem}
+}
+@media(max-width:768px){
+ .services-grid,.benefits-grid,.features-grid,.feature-grid,.clients-grid,.qualifications-grid,.credentials-grid,.areas-grid,.info-grid,.account-types-grid,.contact-methods-grid,.values-grid,.content-grid,.form-layout,.form-row,.faq-container{grid-template-columns:1fr!important}
+ .footer-grid{grid-template-columns:1fr!important;gap:1.75rem!important}
+ .footer{padding-bottom:104px!important} /* clear floating WhatsApp */
+ .hero .container{grid-template-columns:1fr!important}
+ .hero-photo{order:2;aspect-ratio:16/10}
+ .visual-banner{aspect-ratio:16/10;margin-left:0!important;margin-right:0!important}
+ .cta-buttons,.hero-cta-row{flex-direction:column;align-items:stretch}
+ .cta-buttons a,.hero-cta-row a{text-align:center;justify-content:center}
+ .faq-header{position:static!important}
+ .floating-qr-container{bottom:calc(14px + env(safe-area-inset-bottom))!important;right:14px!important}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:430px){
+ body{font-size:16px}
+ h1{font-size:2rem!important;line-height:1.12!important}
+ h2{font-size:1.55rem!important}
+ .container{padding-left:18px!important;padding-right:18px!important}
+ .hero{padding:2.25rem 0!important}
+ .hero-photo img{min-height:200px}
+ section{padding-top:2.75rem!important;padding-bottom:2.75rem!important}
+ .service-card,.benefit-card,.feature-card{padding:20px!important}
+ .footer-social{gap:8px!important}
+}
+@media(max-width:375px){
+ h1{font-size:1.85rem!important}
+ .container{padding-left:16px!important;padding-right:16px!important}
+ .logo-wordmark{display:none!important}
+ .phone-number{font-size:.92rem}
+}
+@media(max-width:360px){
+ h1{font-size:1.75rem!important}
+ .cta-primary,.cta-secondary,.btn-primary{padding:13px 18px!important}
+}
+@media(max-width:768px),(prefers-reduced-motion:reduce){
+ .hero-photo,.hero-photo img{animation:none!important}
+ .js-reveal .service-card,.js-reveal .benefit-card,.js-reveal .visual-banner{transform:none!important;transition:none!important}
+}
