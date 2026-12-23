@@ -30,7 +30,7 @@
       </div>
       <div class="benefit-card">
         <div class="benefit-icon">
-          <app-icon name="zap"></app-icon>
+          <app-icon name="sparkles"></app-icon>
         </div>
         <h3>No Obligation</h3>
         <p>Completely free with no pressure to commit</p>
@@ -53,12 +53,12 @@
       <div class="booking-info">
         <h2>Schedule Your Consultation</h2>
         <p>
-          Fill out the form below to check availability and book your slot. We'll confirm your appointment via email.
+          Fill out the form below to request a slot. We will contact you within 24 hours to confirm your appointment.
         </p>
 
         <div class="info-box">
           <div class="info-icon">
-            <app-icon name="info"></app-icon>
+            <app-icon name="lightbulb"></app-icon>
           </div>
           <div>
             <strong>Quick Tip</strong>
@@ -70,7 +70,7 @@
           <h3>Meeting Format</h3>
           <p>We offer consultations via:</p>
           <ul>
-            <li><app-icon name="video"></app-icon> Video Call (Zoom/Teams)</li>
+            <li><app-icon name="camera"></app-icon> Video Call (Zoom/Teams)</li>
             <li><app-icon name="phone"></app-icon> Phone Call</li>
             <li><app-icon name="mapPin"></app-icon> In-Person (Birmingham office)</li>
           </ul>
@@ -82,6 +82,7 @@
           (ngSubmit)="onSubmit()"
           #bookingFormRef="ngForm"
           class="booking-form"
+          novalidate
         >
           <div class="form-row">
             <div class="form-group">
@@ -92,9 +93,17 @@
                 name="name"
                 [(ngModel)]="bookingForm.name"
                 required
+                autocomplete="name"
                 placeholder="Your full name"
                 class="form-input"
+                (blur)="markTouched('name')"
+                [class.input-invalid]="showError('name')"
+                [attr.aria-invalid]="showError('name')"
+                aria-describedby="name-error"
               />
+              <p *ngIf="showError('name')" id="name-error" class="field-error">
+                {{ fieldError('name') }}
+              </p>
             </div>
 
             <div class="form-group">
@@ -105,9 +114,17 @@
                 name="email"
                 [(ngModel)]="bookingForm.email"
                 required
+                autocomplete="email"
                 placeholder="your@email.com"
                 class="form-input"
+                (blur)="markTouched('email')"
+                [class.input-invalid]="showError('email')"
+                [attr.aria-invalid]="showError('email')"
+                aria-describedby="email-error"
               />
+              <p *ngIf="showError('email')" id="email-error" class="field-error">
+                {{ fieldError('email') }}
+              </p>
             </div>
           </div>
 
@@ -119,9 +136,17 @@
               name="phone"
               [(ngModel)]="bookingForm.phone"
               required
+              autocomplete="tel"
               placeholder="+44 7xxx xxx xxx"
               class="form-input"
+              (blur)="markTouched('phone')"
+              [class.input-invalid]="showError('phone')"
+              [attr.aria-invalid]="showError('phone')"
+              aria-describedby="phone-error"
             />
+            <p *ngIf="showError('phone')" id="phone-error" class="field-error">
+              {{ fieldError('phone') }}
+            </p>
           </div>
 
           <div class="form-row">
@@ -133,12 +158,19 @@
                 [(ngModel)]="bookingForm.businessType"
                 required
                 class="form-select"
+                (blur)="markTouched('businessType')"
+                [class.input-invalid]="showError('businessType')"
+                [attr.aria-invalid]="showError('businessType')"
+                aria-describedby="businessType-error"
               >
                 <option value="">Select business type</option>
                 <option *ngFor="let type of businessTypes" [value]="type">
                   {{ type }}
                 </option>
               </select>
+              <p *ngIf="showError('businessType')" id="businessType-error" class="field-error">
+                {{ fieldError('businessType') }}
+              </p>
             </div>
 
             <div class="form-group">
@@ -149,12 +181,19 @@
                 [(ngModel)]="bookingForm.consultationType"
                 required
                 class="form-select"
+                (blur)="markTouched('consultationType')"
+                [class.input-invalid]="showError('consultationType')"
+                [attr.aria-invalid]="showError('consultationType')"
+                aria-describedby="consultationType-error"
               >
                 <option value="">Select topic</option>
                 <option *ngFor="let type of consultationTypes" [value]="type">
                   {{ type }}
                 </option>
               </select>
+              <p *ngIf="showError('consultationType')" id="consultationType-error" class="field-error">
+                {{ fieldError('consultationType') }}
+              </p>
             </div>
           </div>
 
@@ -165,10 +204,18 @@
                 type="date"
                 id="preferredDate"
                 name="preferredDate"
+                [min]="minDate"
                 [(ngModel)]="bookingForm.preferredDate"
                 required
                 class="form-input"
+                (blur)="markTouched('preferredDate')"
+                [class.input-invalid]="showError('preferredDate')"
+                [attr.aria-invalid]="showError('preferredDate')"
+                aria-describedby="preferredDate-error"
               />
+              <p *ngIf="showError('preferredDate')" id="preferredDate-error" class="field-error">
+                {{ fieldError('preferredDate') }}
+              </p>
             </div>
 
             <div class="form-group">
@@ -188,6 +235,21 @@
           </div>
 
           <div class="form-group">
+            <label for="format">Meeting Format</label>
+            <select
+              id="format"
+              name="format"
+              [(ngModel)]="bookingForm.format"
+              class="form-select"
+            >
+              <option value="">No preference</option>
+              <option *ngFor="let formatOption of meetingFormats" [value]="formatOption">
+                {{ formatOption }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
             <label for="message">Additional Notes</label>
             <textarea
               id="message"
@@ -202,27 +264,43 @@
           <button
             type="submit"
             class="submit-btn"
-            [disabled]="!isFormValid() || isSubmitting"
+            [disabled]="isSubmitting"
             [class.loading]="isSubmitting"
           >
             <span *ngIf="!isSubmitting">Book Consultation</span>
             <span *ngIf="isSubmitting">Booking...</span>
           </button>
 
-          <div *ngIf="isSubmitted" class="success-message">
-            <div class="success-icon"><app-icon name="check"></app-icon></div>
-            <div>
-              <strong>Booking Confirmed!</strong>
-              <p>Check your email for confirmation and meeting details. We look forward to speaking with you!</p>
+          <div *ngIf="isSubmitted" class="success-message" role="status" aria-live="polite">
+            <div class="success-icon"><app-icon name="checkCircle"></app-icon></div>
+            <div class="banner-text">
+              <strong>Request received</strong>
+              <p>{{ successMessage }}</p>
             </div>
+            <button
+              type="button"
+              class="banner-dismiss"
+              aria-label="Dismiss success message"
+              (click)="dismissSuccess()"
+            >
+              <app-icon name="close"></app-icon>
+            </button>
           </div>
 
-          <div *ngIf="isError" class="error-message">
-            <div class="error-icon"><app-icon name="alertCircle"></app-icon></div>
-            <div>
-              <strong>Error Booking Consultation</strong>
+          <div *ngIf="isError" class="error-message" role="alert">
+            <div class="error-icon"><app-icon name="close"></app-icon></div>
+            <div class="banner-text">
+              <strong>Your booking request was not sent</strong>
               <p>{{ errorMessage }}</p>
             </div>
+            <button
+              type="button"
+              class="banner-dismiss"
+              aria-label="Dismiss error message"
+              (click)="dismissError()"
+            >
+              <app-icon name="close"></app-icon>
+            </button>
           </div>
         </form>
       </div>
@@ -240,11 +318,11 @@
       </p>
 
       <div class="cta-buttons">
-        <a href="tel:07551551717" class="cta-primary">
+        <a [href]="site.phoneHref" class="cta-primary">
           <app-icon name="phone"></app-icon>
-          Call Us: 07551 551717
+          Call Us: {{ site.phone }}
         </a>
-        <a href="mailto:info@mnaaccounting.co.uk" class="cta-secondary">
+        <a [href]="'mailto:' + site.email" class="cta-secondary">
           <app-icon name="mail"></app-icon>
           Email Us
         </a>

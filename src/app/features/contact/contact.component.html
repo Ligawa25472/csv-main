@@ -16,8 +16,8 @@
   <div class="container">
     <div class="contact-methods-grid">
       <div class="contact-method" *ngFor="let method of contactMethods">
-        <div class="contact-method-icon">
-          <img [src]="method.imageUrl" [alt]="method.label + ' icon'" />
+        <div class="contact-method-icon" aria-hidden="true">
+          <app-icon [name]="method.icon"></app-icon>
         </div>
         <div class="contact-method-info">
           <h3 class="contact-method-label">{{ method.label }}</h3>
@@ -44,7 +44,6 @@
         </p>
 
         <div class="response-time">
-          <div class="response-icon"></div>
           <div>
             <strong>Quick Response</strong>
             <p>We typically respond within 24 hours</p>
@@ -57,6 +56,7 @@
           (ngSubmit)="onSubmit()"
           #contactFormRef="ngForm"
           class="contact-form"
+          novalidate
         >
           <div class="form-row">
             <div class="form-group">
@@ -66,10 +66,18 @@
                 id="name"
                 name="name"
                 [(ngModel)]="contactForm.name"
+                (blur)="markTouched('name')"
                 required
+                autocomplete="name"
                 placeholder="Your full name"
                 class="form-input"
+                [class.input-invalid]="showError('name')"
+                [attr.aria-invalid]="showError('name')"
+                aria-describedby="name-error"
               />
+              <p *ngIf="showError('name')" id="name-error" class="field-error">
+                {{ fieldError('name') }}
+              </p>
             </div>
 
             <div class="form-group">
@@ -79,9 +87,18 @@
                 id="email"
                 name="email"
                 [(ngModel)]="contactForm.email"
+                (blur)="markTouched('email')"
                 required
+                autocomplete="email"
+                placeholder="you@example.co.uk"
                 class="form-input"
+                [class.input-invalid]="showError('email')"
+                [attr.aria-invalid]="showError('email')"
+                aria-describedby="email-error"
               />
+              <p *ngIf="showError('email')" id="email-error" class="field-error">
+                {{ fieldError('email') }}
+              </p>
             </div>
           </div>
 
@@ -92,10 +109,18 @@
               id="phone"
               name="phone"
               [(ngModel)]="contactForm.phone"
+              (blur)="markTouched('phone')"
               required
+              autocomplete="tel"
               placeholder="Your phone number"
               class="form-input"
+              [class.input-invalid]="showError('phone')"
+              [attr.aria-invalid]="showError('phone')"
+              aria-describedby="phone-error"
             />
+            <p *ngIf="showError('phone')" id="phone-error" class="field-error">
+              {{ fieldError('phone') }}
+            </p>
           </div>
 
           <div class="form-group">
@@ -104,37 +129,60 @@
               id="message"
               name="message"
               [(ngModel)]="contactForm.message"
+              (blur)="markTouched('message')"
               required
               placeholder="Tell us about your accounting needs..."
               rows="5"
               class="form-textarea"
+              [class.input-invalid]="showError('message')"
+              [attr.aria-invalid]="showError('message')"
+              aria-describedby="message-error"
             ></textarea>
+            <p *ngIf="showError('message')" id="message-error" class="field-error">
+              {{ fieldError('message') }}
+            </p>
           </div>
 
           <button
             type="submit"
             class="submit-btn"
-            [disabled]="!isFormValid() || isSubmitting"
+            [disabled]="isSubmitting"
             [class.loading]="isSubmitting"
           >
             <span *ngIf="!isSubmitting">Send Message</span>
             <span *ngIf="isSubmitting">Sending...</span>
           </button>
 
-          <div *ngIf="isSubmitted" class="success-message">
-            <div class="success-icon"><app-icon name="check" class="icon-small"></app-icon></div>
-            <div>
-              <strong>Message Sent Successfully!</strong>
-              <p>Thank you for contacting us. We'll get back to you soon.</p>
+          <div *ngIf="isSubmitted" class="success-message" role="status" aria-live="polite">
+            <div class="success-icon"><app-icon name="checkCircle" class="icon-small"></app-icon></div>
+            <div class="banner-text">
+              <strong>Request received</strong>
+              <p>{{ successMessage }}</p>
             </div>
+            <button
+              type="button"
+              class="banner-dismiss"
+              aria-label="Dismiss success message"
+              (click)="dismissSuccess()"
+            >
+              <app-icon name="close"></app-icon>
+            </button>
           </div>
 
-          <div *ngIf="isError" class="error-message">
-            <div class="error-icon"><app-icon name="alertCircle" class="icon-small"></app-icon></div>
-            <div>
-              <strong>Error Sending Message</strong>
+          <div *ngIf="isError" class="error-message" role="alert">
+            <div class="error-icon"><app-icon name="close" class="icon-small"></app-icon></div>
+            <div class="banner-text">
+              <strong>Your message was not sent</strong>
               <p>{{ errorMessage }}</p>
             </div>
+            <button
+              type="button"
+              class="banner-dismiss"
+              aria-label="Dismiss error message"
+              (click)="dismissError()"
+            >
+              <app-icon name="close"></app-icon>
+            </button>
           </div>
         </form>
       </div>
@@ -156,10 +204,14 @@
         [href]="social.url"
         target="_blank"
         rel="noopener noreferrer"
-        [attr.aria-label]="social.name"
+        [attr.aria-label]="social.name + ': ' + social.handle"
         class="social-link"
       >
-        <img [src]="social.imageUrl" [alt]="social.name" class="social-icon-img" />
+        <img [src]="social.imageUrl" [alt]="social.name + ' logo'" class="social-icon-img" loading="lazy" />
+        <span class="social-info">
+          <strong>{{ social.name }}</strong>
+          <span>{{ social.handle }}</span>
+        </span>
       </a>
     </div>
   </div>
@@ -176,10 +228,10 @@
       </p>
 
       <div class="cta-buttons">
-        <a href="tel:07551551717" class="cta-primary"
+        <a [href]="site.phoneHref" class="cta-primary"
           >Call for Free Consultation</a
         >
-        <a href="mailto:info@mnaaccounting.co.uk" class="cta-secondary"
+        <a [href]="'mailto:' + site.email" class="cta-secondary"
           >Email Us</a
         >
       </div>

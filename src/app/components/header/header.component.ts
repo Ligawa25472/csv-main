@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
@@ -13,35 +13,93 @@ import { IconComponent } from '../icon/icon.component';
 export class HeaderComponent implements OnDestroy {
   isMenuOpen = false;
   activeDropdown: string | null = null;
+  // Menu the user explicitly closed while still hovering/focused, so the
+  // CSS :hover/:focus-within rules do not immediately reopen it.
+  private suppressedDropdown: string | null = null;
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
-    if (typeof document !== 'undefined' && document && document.body) {
-      if (this.isMenuOpen) {
-        document.body.classList.add('no-scroll');
-      } else {
-        document.body.classList.remove('no-scroll');
-      }
-    }
+    this.syncBodyScroll();
   }
 
   toggleDropdown(menu: string, event: Event) {
     event.preventDefault();
-    this.activeDropdown = this.activeDropdown === menu ? null : menu;
+    event.stopPropagation();
+    if (this.activeDropdown === menu) {
+      this.activeDropdown = null;
+      this.suppressedDropdown = menu;
+    } else {
+      this.activeDropdown = menu;
+      this.suppressedDropdown = null;
+    }
   }
 
   isDropdownOpen(menu: string): boolean {
     return this.activeDropdown === menu;
   }
 
+  isDropdownSuppressed(menu: string): boolean {
+    return this.suppressedDropdown === menu;
+  }
+
+  clearSuppressed(menu: string) {
+    if (this.suppressedDropdown === menu) {
+      this.suppressedDropdown = null;
+    }
+  }
+
+  onDropdownFocusOut(menu: string, event: FocusEvent) {
+    const container = event.currentTarget as HTMLElement | null;
+    const next = event.relatedTarget as Node | null;
+    if (container && next && !container.contains(next)) {
+      this.clearSuppressed(menu);
+      if (this.activeDropdown === menu) {
+        this.activeDropdown = null;
+      }
+    }
+  }
+
   closeDropdown() {
     this.activeDropdown = null;
+    this.suppressedDropdown = null;
   }
 
   closeMenu() {
     this.isMenuOpen = false;
+    this.syncBodyScroll();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement | null;
+    if (target && !target.closest('.dropdown')) {
+      this.closeDropdown();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.activeDropdown) {
+      this.suppressedDropdown = this.activeDropdown;
+      this.activeDropdown = null;
+    }
+    if (this.isMenuOpen) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    // Desktop layout hides the mobile menu/overlay, so never leave the
+    // body scroll-lock behind when crossing to desktop width.
+    if (typeof window !== 'undefined' && window.innerWidth >= 768 && this.isMenuOpen) {
+      this.closeMenu();
+    }
+  }
+
+  private syncBodyScroll() {
     if (typeof document !== 'undefined' && document && document.body) {
-      document.body.classList.remove('no-scroll');
+      document.body.classList.toggle('no-scroll', this.isMenuOpen);
     }
   }
 

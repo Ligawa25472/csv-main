@@ -7,12 +7,10 @@
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, #1f2937 0%, #111827 100%),
-              url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1406088800-612x612.jpg');
-  background-attachment: fixed;
+  background-color: var(--brand);
+  background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1406088800-612x612.jpg');
   background-size: cover;
   background-position: center;
-  background-blend-mode: overlay;
   color: white;
   padding: 4rem 0;
   position: relative;
@@ -24,7 +22,6 @@
 
 @media (max-width: 768px) {
   .hero {
-    background-attachment: scroll;
     min-height: 300px;
   }
 }
@@ -33,13 +30,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.8) 0%, rgba(17, 24, 39, 0.9) 100%);
+  background: rgba(26, 42, 58, 0.88);
   pointer-events: none;
 }
 
 .hero-content {
   max-width: 800px;
-  margin: 0 auto;
+  margin: 0;
   position: relative;
   z-index: 2;
 }
@@ -50,11 +47,10 @@
   gap: 0.5rem;
   margin-bottom: 2rem;
   font-size: 0.9rem;
-  opacity: 0.9;
 }
 
 .breadcrumb a {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   transition: color 0.3s ease;
 }
@@ -68,15 +64,14 @@
 }
 
 .hero h1 {
-  font-size: 3rem;
-  font-weight: 800;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
   margin-bottom: 1.5rem;
   line-height: 1.1;
 }
 
 .hero-subtitle {
   font-size: 1.2rem;
-  opacity: 0.9;
   line-height: 1.7;
 }
 
@@ -89,14 +84,14 @@
 }
 
 .section-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: 3rem;
 }
 
 .section-header h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--ink);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -105,40 +100,37 @@
 }
 
 .section-subtitle {
-  font-size: 1.2rem;
-  color: #6b7280;
+  font-size: 1.125rem;
+  color: var(--body);
   max-width: 600px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: var(--spacing-6);
   margin-top: 3rem;
 }
 
 .service-card {
   background: var(--white);
-  border: 1px solid #e5e7eb;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   padding: var(--spacing-6);
-  text-align: center;
-  transition: all var(--transition-base);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  text-align: left;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .service-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(13, 148, 136, 0.1);
-  border-color: rgba(13, 148, 136, 0.3);
+  border-color: rgba(26, 42, 58, 0.3);
 }
 
 .service-icon {
   width: 52px;
   height: 52px;
-  margin: 0 auto var(--spacing-4);
-  color: #0d9488;
+  margin: 0 0 var(--spacing-4);
+  color: var(--brand);
   display: block;
   flex-shrink: 0;
 }
@@ -160,22 +152,22 @@
 /* Software Section */
 .software-section {
   padding: var(--spacing-20) var(--spacing-6);
-  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  background: var(--surface-light);
   position: relative;
   overflow: hidden;
 }
 
 .software-section h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
   font-weight: 700;
-  color: #1a1a1a;
-  text-align: center;
+  color: var(--ink);
+  text-align: left;
   margin-bottom: 1rem;
 }
 
 .software-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
   gap: var(--spacing-6);
   margin-top: 3rem;
 }
@@ -183,17 +175,11 @@
 .software-card {
   background: var(--white);
   padding: var(--spacing-6);
-  border-radius: var(--radius-lg);
-  border: 1px solid #e5e7eb;
-  text-align: center;
-  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  text-align: left;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
-
-.software-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
 .software-icon {
   font-size: 2rem;
   margin-bottom: 1rem;
@@ -208,7 +194,7 @@
 /* Benefits Section */
 .benefits-section {
   padding: var(--spacing-20) var(--spacing-6);
-  background: linear-gradient(135deg, rgba(13, 148, 136, 0.04) 0%, rgba(13, 148, 136, 0.02) 100%);
+  background: #f4f6f8;
   position: relative;
   overflow: hidden;
 }
@@ -227,7 +213,7 @@
 }
 
 .benefits-text h2 {
-  font-size: 2.2rem;
+  font-size: clamp(1.4rem, 4.5vw, 2.2rem);
   font-weight: 700;
   color: var(--ink);
   margin-bottom: var(--spacing-6);
@@ -253,25 +239,24 @@
 }
 
 .benefit-check {
-  color: #0d9488;
+  color: var(--brand);
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .highlight-card {
   background: var(--white);
-  border: 1px solid rgba(13, 148, 136, 0.2);
-  border-radius: var(--radius-xl);
+  border: 1px solid rgba(26, 42, 58, 0.2);
+  border-radius: var(--radius-sm);
   padding: var(--spacing-8);
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: left;
 }
 
 .highlight-icon {
   width: 64px;
   height: 64px;
-  margin: 0 auto var(--spacing-4);
-  color: #0d9488;
+  margin: 0 0 var(--spacing-4);
+  color: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,13 +278,13 @@
 /* CTA Section */
 .cta-section {
   padding: var(--spacing-20) var(--spacing-6);
-  background: linear-gradient(180deg, rgba(31, 41, 55, 0.97), rgba(17, 24, 39, 0.97));
+  background: var(--brand);
   color: var(--white);
-  text-align: center;
+  text-align: left;
 }
 
 .cta-section h2 {
-  font-size: 2.2rem;
+  font-size: clamp(1.4rem, 4.5vw, 2.2rem);
   font-weight: 700;
   margin-bottom: var(--spacing-4);
   display: flex;
@@ -321,7 +306,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-4);
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: row;
 }
 
@@ -331,23 +316,22 @@
   align-items: center;
   gap: 0.5rem;
   padding: var(--spacing-3) var(--spacing-6);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 600;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   cursor: pointer;
   border: none;
   font-size: 1rem;
 }
 
 .cta-primary {
-  background: #0d9488;
-  color: var(--white);
+  background: var(--white);
+  color: var(--brand);
 }
 
 .cta-primary:hover {
-  background: #0a5f52;
-  transform: translateY(-2px);
+  background: var(--brand-100);
 }
 
 .cta-secondary {
@@ -358,4 +342,28 @@
 
 .cta-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* Who Needs MTD */
+.who-needs-section { padding: var(--spacing-16) var(--spacing-6); background: var(--brand-50); }
+.who-needs-list { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; gap: var(--spacing-4); }
+@media (min-width: 640px) { .who-needs-list { grid-template-columns: repeat(2, 1fr); } }
+.who-needs-list li { display: flex; align-items: center; gap: var(--spacing-4); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem 1.25rem; color: var(--ink); font-weight: 500; }
+.who-needs-check { color: var(--accent-dark); flex-shrink: 0; }
+.hero-subtitle + .hero-subtitle { margin-top: 1rem; }
+.benefit-check { color: var(--accent-dark); flex-shrink: 0; }
+.software-icon { color: var(--brand); }
+
+.hero .container { width: 100%; }
+
+/* Mobile consistency */
+@media (max-width: 768px) {
+  .hero { min-height: 0; padding: 3rem 0; }
+  .hero h1 { font-size: 2rem; }
+  .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
+  section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
+  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .cta-primary, .cta-secondary, .btn { min-height: 48px; }
+  .cta-buttons { align-items: stretch; }
+  .cta-buttons a { max-width: none; }
 }

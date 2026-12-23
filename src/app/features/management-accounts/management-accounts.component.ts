@@ -65,7 +65,7 @@ export class ManagementAccountsComponent {
 
   benefits = [
     'Trusted by contractors and small to medium businesses',
-    'Local expertise with clients across Birmingham, Coventry, Solihull, Warwickshire, Wolverhampton, and the wider West Midlands',
+    'Local expertise with clients across Birmingham, Coventry, Solihull, Warwickshire, Wolverhampton, London, and the wider West Midlands',
     'Available nationwide as your trusted online accountant',
     'Fixed-fee packages with no hidden costs',
     'Friendly, responsive service from a dedicated team',

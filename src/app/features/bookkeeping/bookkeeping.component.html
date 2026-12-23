@@ -51,7 +51,7 @@
 
     <div class="software-grid">
       <div class="software-card" *ngFor="let platform of softwarePlatforms">
-        <div class="software-icon">{{ platform.icon }}</div>
+        <div class="software-icon"><app-icon [name]="platform.icon"></app-icon></div>
         <h3>{{ platform.name }}</h3>
       </div>
     </div>

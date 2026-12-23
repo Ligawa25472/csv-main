@@ -1,11 +1,9 @@
 .hero {
-  padding: 5rem 0;
-  background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-500) 100%),
-              url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1129810557-612x612.jpg');
-  background-attachment: fixed;
+  padding: 4rem 0;
+  background-color: var(--brand);
+  background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1129810557-612x612.jpg');
   background-size: cover;
   background-position: center;
-  background-blend-mode: overlay;
   position: relative;
   overflow: hidden;
   min-height: 350px;
@@ -15,7 +13,6 @@
 
 @media (max-width: 768px) {
   .hero {
-    background-attachment: scroll;
     min-height: 300px;
     padding: 4rem 0;
   }
@@ -25,7 +22,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(1, 22, 53, 0.7) 0%, rgba(1, 22, 53, 0.8) 100%);
+  background: rgba(26, 42, 58, 0.88);
   pointer-events: none;
 }
 
@@ -34,7 +31,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-top: 2rem;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .page-grid {
@@ -68,7 +65,7 @@
 .feature-block li {
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   padding: 1rem 1.25rem;
   line-height: 1.7;
 }
@@ -80,11 +77,10 @@
 .aside-card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-sm);
   padding: 2rem;
   display: grid;
   gap: 1.5rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .aside-card h3 {
@@ -109,7 +105,7 @@
   justify-content: center;
   align-items: center;
   padding: 0.95rem 1.3rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   text-decoration: none;
 }
 
@@ -119,7 +115,7 @@
 }
 
 .btn-primary:hover {
-  background: var(--brand-700);
+  background: var(--brand-dark);
 }
 
 .cta-buttons {
@@ -142,11 +138,11 @@
   align-items: center;
   justify-content: center;
   padding: 1rem 2rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 600;
   font-size: 1rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   border: 2px solid transparent;
   cursor: pointer;
 }
@@ -168,8 +164,7 @@
 
 .cta-primary:hover {
   background: rgba(255, 255, 255, 0.95);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .cta-secondary {
@@ -180,6 +175,61 @@
 
 .cta-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
+}
+
+/* Hero contrast: white text over the dark navy overlay (global .bg-overlay),
+   content stacked above both overlay layers. */
+.hero::before { z-index: 0; }
+.hero .hero-content { position: relative; z-index: 2; }
+.hero .hero-eyebrow {
+  color: #f2c9a8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+.hero h1 { color: #fff; }
+.hero .hero-subtitle { color: rgba(255, 255, 255, 0.94); line-height: 1.7; }
+
+/* Advisor/review CTA boxes: equal size, clear gap, full-width stack on phones.
+   !important beats the global .cta-primary/.cta-secondary colour rules so the
+   primary box stays white-on-dark-hero. */
+.cta-buttons { gap: 1.5rem; max-width: 36rem; }
+.cta-buttons .cta-primary,
+.cta-buttons .cta-secondary {
+  flex: 1 1 0;
+  min-height: 3.5rem;
+  text-align: center;
+}
+.cta-buttons .cta-primary {
+  background: #fff !important;
+  color: var(--brand) !important;
+  border: 2px solid #fff !important;
+}
+.cta-buttons .cta-secondary {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+}
+.cta-buttons .cta-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
+@media (max-width: 640px) {
+  .cta-buttons { flex-direction: column; gap: 1.5rem; }
+  .cta-buttons .cta-primary,
+  .cta-buttons .cta-secondary { width: 100%; flex: none; }
+}
+
+.hero .container { width: 100%; }
+
+/* Mobile consistency */
+@media (max-width: 768px) {
+  .hero { min-height: 0; padding: 3rem 0; }
+  .hero h1 { font-size: 2rem; }
+  .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
+  section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
+  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .cta-primary, .cta-secondary, .btn { min-height: 48px; }
+  .cta-buttons { align-items: stretch; }
+  .cta-buttons a { max-width: none; }
 }

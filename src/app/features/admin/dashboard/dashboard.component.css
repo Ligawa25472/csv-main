@@ -1,258 +1,293 @@
+/* Admin dashboard — solid navy header, plain bordered cards, functional. */
+
 .dashboard-container {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background: var(--surface-light);
+  color: var(--ink);
 }
 
 .dashboard-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 30px;
+  background: var(--brand);
+  color: #fff;
+  padding: 1.25rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  gap: 1rem;
 }
 
 .header-content h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: clamp(1.375rem, 3vw, 1.625rem);
   font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
 }
 
 .header-content p {
-  margin: 5px 0 0 0;
-  font-size: 14px;
-  opacity: 0.9;
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  color: #d7e0e8;
 }
 
 .logout-button {
-  padding: 10px 20px;
-  background-color: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  transition: all 0.3s;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .logout-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+.logout-button:focus-visible,
+.tab-button:focus-visible,
+.action-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .error-banner {
-  background-color: #fee;
-  color: #c33;
-  padding: 15px 30px;
-  border-bottom: 2px solid #c33;
-  font-size: 14px;
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 0.875rem 2rem;
+  border-bottom: 1px solid #f3c2c2;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .tabs {
   display: flex;
-  gap: 0;
-  background-color: white;
-  border-bottom: 1px solid #e0e0e0;
-  padding: 0 30px;
+  gap: 0.25rem;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  overflow-x: auto;
 }
 
 .tab-button {
-  padding: 15px 20px;
+  min-height: 48px;
+  padding: 0.875rem 1rem;
   background: none;
   border: none;
-  border-bottom: 3px solid transparent;
-  color: #666;
+  border-bottom: 2px solid transparent;
+  color: var(--body-light);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  transition: all 0.3s;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .tab-button.active {
-  color: #667eea;
-  border-bottom-color: #667eea;
+  color: var(--brand);
+  border-bottom-color: var(--accent);
 }
 
 .tab-button:hover:not(.active) {
-  color: #333;
+  color: var(--ink);
 }
 
 .tab-content {
-  padding: 30px;
+  padding: 2rem;
 }
 
-.loading {
-  text-align: center;
-  padding: 60px 30px;
-  font-size: 16px;
-  color: #666;
-}
-
+.loading,
 .no-data {
-  text-align: center;
-  padding: 60px 30px;
-  color: #999;
-  font-size: 16px;
+  text-align: left;
+  padding: 2.5rem 0;
+  font-size: 1rem;
+  color: var(--body-light);
 }
 
 .messages-grid,
 .bookings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+  gap: 1.25rem;
 }
 
 .message-card,
 .booking-card {
-  background: white;
+  background: #fff;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(26, 42, 58, 0.04);
   overflow: hidden;
-  transition: box-shadow 0.3s;
-}
-
-.message-card:hover,
-.booking-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .card-header {
-  padding: 20px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 1.125rem 1.25rem;
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 1rem;
 }
 
 .card-header h3 {
-  margin: 0 0 5px 0;
-  font-size: 16px;
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: #333;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .card-header .email {
   margin: 0;
-  font-size: 13px;
-  color: #999;
+  font-size: 0.875rem;
+  color: var(--body-light);
+  overflow-wrap: anywhere;
 }
 
-.status {
+/* Base included on each status class: the template binds [class] to
+   'status-' + status, which replaces the static .status class. */
+.status,
+.status-new,
+.status-pending,
+.status-read,
+.status-confirmed {
   display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+  flex-shrink: 0;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.4;
   text-transform: capitalize;
+  background: var(--surface-light);
+  color: var(--body);
 }
 
 .status-new {
-  background-color: #e3f2fd;
-  color: #1976d2;
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand);
 }
 
 .status-pending {
-  background-color: #fff3e0;
-  color: #f57c00;
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
 }
 
 .status-read {
-  background-color: #f3e5f5;
-  color: #7b1fa2;
+  background: var(--surface-light);
+  border-color: var(--border);
+  color: var(--body-light);
 }
 
 .status-confirmed {
-  background-color: #e8f5e9;
-  color: #388e3c;
+  background: var(--success-bg);
+  border-color: #a7d8bf;
+  color: #065f46;
 }
 
 .card-body {
-  padding: 20px;
+  padding: 1.25rem;
 }
 
 .phone {
-  margin: 0 0 15px 0;
-  font-size: 13px;
-  color: #666;
+  margin: 0 0 0.875rem;
+  font-size: 0.875rem;
+  color: var(--body);
   font-weight: 500;
 }
 
 .message-text {
-  color: #555;
-  font-size: 14px;
+  color: var(--body);
+  font-size: 0.9375rem;
   line-height: 1.6;
-  margin-bottom: 15px;
-  padding: 10px;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  border-left: 3px solid #667eea;
+  margin: 0 0 0.875rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
 }
 
 .booking-details {
-  margin-bottom: 15px;
+  margin-bottom: 0.875rem;
 }
 
 .booking-details p {
-  margin: 8px 0;
-  font-size: 13px;
-  color: #555;
+  margin: 0.4375rem 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--body);
 }
 
 .booking-details strong {
-  color: #333;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .notes {
-  padding: 10px;
-  background-color: #f9f9f9;
-  border-radius: 4px;
-  border-left: 3px solid #667eea;
-  margin-top: 8px !important;
+  padding: 0.75rem 0.875rem;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+  margin-top: 0.5rem;
 }
 
 .timestamp {
   margin: 0;
-  font-size: 12px;
-  color: #999;
+  font-size: 0.8125rem;
+  color: var(--body-light);
 }
 
 .card-actions {
-  padding: 15px 20px;
-  border-top: 1px solid #f0f0f0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
+  flex-wrap: wrap;
 }
 
 .action-btn {
-  flex: 1;
-  padding: 8px 12px;
-  background-color: #f5f5f5;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #333;
-  transition: all 0.3s;
+  font-family: inherit;
+  color: var(--brand);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .action-btn:hover {
-  background-color: #667eea;
-  color: white;
-  border-color: #667eea;
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
 }
 
 @media (max-width: 768px) {
   .dashboard-header {
     flex-direction: column;
-    gap: 15px;
-    padding: 20px;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1.25rem 1rem;
   }
 
-  .header-content h1 {
-    font-size: 24px;
+  .error-banner {
+    padding: 0.875rem 1rem;
   }
 
   .messages-grid,
@@ -261,10 +296,14 @@
   }
 
   .tabs {
-    padding: 0 20px;
+    padding: 0 1rem;
   }
 
   .tab-content {
-    padding: 20px;
+    padding: 1.25rem 1rem;
+  }
+
+  .logout-button {
+    width: 100%;
   }
 }

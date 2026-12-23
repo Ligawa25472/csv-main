@@ -14,45 +14,50 @@ export class MakingTaxDigitalComponent {
   services = [
     {
       icon: 'fileCheck',
-      title: 'Making Tax Digital (MTD) Registration',
-      description: 'Expert guidance on registering your business with HMRC for Making Tax Digital compliance.',
+      title: 'Making Tax Digital registration and setup',
+      description: 'Expert guidance on registering with HMRC for Making Tax Digital compliance.',
     },
     {
       icon: 'cloud',
-      title: 'Cloud Accounting',
-      description: 'We set up and configure cloud-based accounting systems to streamline your tax submissions.',
+      title: 'Cloud accounting software support',
+      description: 'We help you choose, set up and configure cloud-based accounting software to streamline your tax submissions.',
     },
     {
       icon: 'book',
-      title: 'Digital Bookkeeping',
+      title: 'Digital bookkeeping and record keeping',
       description: 'Keep accurate digital records that are ready for quarterly HMRC submissions.',
     },
     {
       icon: 'calendar',
-      title: 'Quarterly HMRC Submissions',
+      title: 'Quarterly HMRC submissions',
       description: 'We handle your quarterly submissions, ensuring timely compliance with MTD requirements.',
     },
     {
       icon: 'checkCircle',
-      title: 'Tax Compliance Reviews',
+      title: 'Tax compliance reviews',
       description: 'Regular reviews of your records to ensure full compliance with MTD requirements.',
     },
     {
       icon: 'messageCircle',
-      title: 'Ongoing Advice & Support',
-      description: 'Dedicated support to help you maintain compliance and optimize your tax position.',
+      title: 'Ongoing advice and support',
+      description: 'Dedicated support to help you maintain compliance and optimise your tax position.',
+    },
+    {
+      icon: 'chart',
+      title: 'Xero, QuickBooks and cloud accounting assistance',
+      description: 'Hands-on help with Xero, QuickBooks and other cloud accounting software, from setup to everyday use.',
     },
   ];
 
   softwarePlatforms = [
-    { name: 'Xero', icon: '🔷' },
-    { name: 'QuickBooks', icon: '📊' },
+    { name: 'Xero', icon: 'diamond' },
+    { name: 'QuickBooks', icon: 'chart' },
+    { name: 'Cloud accounting', icon: 'cloud' },
   ];
 
   benefits = [
     'Affordable fixed-fee packages',
     'AAT Licensed Accountancy Practice',
-    'ACCA-Qualified Accountant',
     'Expert support throughout the year',
     'Full remote service available across the UK',
   ];
