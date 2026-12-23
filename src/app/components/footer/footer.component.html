@@ -3,13 +3,13 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <span class="brand-lockup brand-lockup--light"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="9" fill="currentColor"/><text x="22" y="27.5" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.5" fill="#1a2a3a">MNA</text><rect x="13" y="32" width="18" height="2" rx="1" fill="#c97d4a"/></svg><span class="brand-word"><span class="brand-name">MNA Accounting</span><span class="brand-sub">Ltd</span></span></span>
+          <img src="/images/mna-logo.svg" alt="MNA Accounting Ltd" class="site-logo site-logo--footer" width="261" height="261" />
         </div>
         <p class="footer-blurb">
-          Trusted accounting and advisory support for businesses and individuals across Birmingham, the West Midlands and UK-wide.
+          Trusted accounting and advisory support for businesses and individuals across Birmingham, the West Midlands and UK-wide. Email enquiries are answered within one working day.
         </p>
 
-        <div class="footer-contact-block" aria-label="Contact information">
+        <address class="footer-contact-block" aria-label="Contact information">
           <a [href]="site.phoneHref" class="footer-contact-row">
             <app-icon name="phone" class="icon-small"></app-icon>
             <span>{{ site.phone }}</span>
@@ -28,7 +28,7 @@
             <app-icon name="clock" class="icon-small"></app-icon>
             <span>{{ site.openingHours }}</span>
           </span>
-        </div>
+        </address>
 
         <!-- Familiar brand glyphs as inline SVG: the repo's social-linkedin.jpg is a
              white-background wordmark, social-instagram.png is black-on-dark, and
@@ -67,33 +67,24 @@
         </ul>
       </nav>
 
-      <nav class="footer-col" aria-label="Company and policies">
+      <nav class="footer-col" aria-label="Company">
         <h3>Company</h3>
         <ul>
           <li><a routerLink="/about">About Us</a></li>
           <li><a routerLink="/business">All Services</a></li>
           <li><a routerLink="/contact">Contact</a></li>
           <li><a routerLink="/faq">FAQ</a></li>
-          <li><a routerLink="/book-consultation">Book a Free Consultation</a></li>
+          <li><a routerLink="/book-consultation" class="footer-cta-link">Book a Free Consultation</a></li>
         </ul>
       </nav>
     </div>
 
-    <div class="footer-support">
-      <div class="footer-support-cards">
-        <div class="footer-support-card">
-          <h4>Phone support</h4>
-          <p>Speak directly with a qualified accountant for fast guidance.</p>
-          <a [href]="site.phoneHref">{{ site.phone }}</a>
-        </div>
-        <div class="footer-support-card">
-          <h4>Email enquiries</h4>
-          <p>Send us your questions and we will reply within one working day.</p>
-          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-        </div>
+    <div class="footer-cta-row">
+      <div class="footer-cta-text">
+        <h3>Not sure where to start?</h3>
+        <p>Book a free, no-obligation consultation and speak directly with a qualified accountant.</p>
       </div>
-
-      <a routerLink="/contact" class="btn btn-primary btn-block footer-support-button">
+      <a routerLink="/book-consultation" class="footer-cta-button">
         Request a free consultation
         <app-icon name="arrowRight"></app-icon>
       </a>
@@ -101,57 +92,32 @@
 
     <div class="footer-bottom">
       <div class="footer-credentials">
-        <h4 class="credentials-title">Professional Accreditations & Registrations</h4>
-        <div class="credentials-badges">
-          <div class="credential-badge">
-            <app-icon name="building2" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">Company Registration Number</span>
-              <span class="badge-value">{{ site.companyNumber }}</span>
-            </div>
-          </div>
-          <div class="credential-badge">
-            <app-icon name="check" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">AAT Licensed Accountancy Practice</span>
-              <span class="badge-note">Association of Accounting Technicians</span>
-            </div>
-          </div>
-          <div class="credential-badge">
-            <app-icon name="id" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">AAT Organisation Number</span>
-              <span class="badge-value">{{ site.aatOrgNumber }}</span>
-            </div>
-          </div>
-          <div class="credential-badge">
-            <app-icon name="shield" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">AML Supervised</span>
-              <span class="badge-note">Anti-Money Laundering Compliance</span>
-            </div>
-          </div>
-          <div class="credential-badge">
-            <app-icon name="checkCircle" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">Professional Indemnity Insured</span>
-              <span class="badge-note">Full Coverage Provided</span>
-            </div>
-          </div>
-          <div class="credential-badge">
-            <app-icon name="verified" class="badge-icon-check"></app-icon>
-            <div class="badge-content">
-              <span class="badge-label">Authorised Director Verification Provider</span>
-              <span class="badge-note">Companies House Approved</span>
-            </div>
-          </div>
-        </div>
+        <h3 class="credentials-title">Accreditations &amp; Registrations</h3>
+        <ul class="credentials-list">
+          <li>
+            <app-icon name="check" aria-hidden="true"></app-icon>
+            <span><strong>AAT Licensed Accountancy Practice</strong> · Organisation No. {{ site.aatOrgNumber }}</span>
+          </li>
+          <li>
+            <app-icon name="check" aria-hidden="true"></app-icon>
+            <span><strong>Company Registration No.</strong> {{ site.companyNumber }}</span>
+          </li>
+          <li>
+            <app-icon name="check" aria-hidden="true"></app-icon>
+            <span><strong>AML Supervised</strong> · Anti-Money Laundering compliance</span>
+          </li>
+          <li>
+            <app-icon name="check" aria-hidden="true"></app-icon>
+            <span><strong>Professional Indemnity Insured</strong></span>
+          </li>
+          <li>
+            <app-icon name="check" aria-hidden="true"></app-icon>
+            <span><strong>Authorised Director Verification Provider</strong> · Companies House approved</span>
+          </li>
+        </ul>
       </div>
       <div class="footer-copyright-section">
         <p class="footer-copyright">&copy; {{ year }} {{ site.legalName }}. All rights reserved.</p>
-        <p class="footer-legal-links">
-          <a routerLink="/admin/login" class="admin-link">Login</a>
-        </p>
       </div>
     </div>
   </div>
