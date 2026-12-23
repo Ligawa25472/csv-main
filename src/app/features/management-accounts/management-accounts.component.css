@@ -1,7 +1,12 @@
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--spacing-6);
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 var(--spacing-8); }
 }
 
 /* Hero Section */
@@ -9,7 +14,7 @@
   background-color: var(--brand);
   background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1338373163-612x612.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   color: white;
   padding: 4rem 0;
   position: relative;
@@ -102,7 +107,7 @@
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   gap: 2.75rem 2.5rem;
 }
 
@@ -116,8 +121,9 @@
 }
 
 .service-icon {
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
 }
 
 .service-title {
@@ -149,7 +155,7 @@
 
 .frequency-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 3rem;
   margin-top: 3rem;
 }
@@ -171,7 +177,7 @@
 }
 
 .frequency-icon {
-  font-size: 3rem;
+  font-size: 2rem;
   flex-shrink: 0;
 }
 
@@ -195,7 +201,7 @@
 
 .benefit-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.8rem;
   font-size: 1rem;
   color: var(--body);
@@ -223,7 +229,7 @@
 
 .reports-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 2.75rem 2.5rem;
   margin-top: 3rem;
 }
@@ -237,7 +243,7 @@
 }
 
 .report-icon {
-  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
@@ -264,7 +270,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 4rem;
-  align-items: center;
+  align-items: start;
 }
 
 .benefits-text h2 {
@@ -317,7 +323,7 @@
 }
 
 .highlight-icon {
-  font-size: 1.75rem;
+  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
@@ -344,12 +350,12 @@
 .cta-content h2 {
   font-size: clamp(1.625rem, 3.2vw, 2.25rem);
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .cta-content p {
   font-size: 1.2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 0;
   max-width: 600px;
   margin-left: 0;
   margin-right: 0;
@@ -360,7 +366,7 @@
   display: flex;
   gap: 1rem;
   justify-content: flex-start;
-  margin-bottom: 3rem;
+  flex-wrap: wrap;
 }
 
 .cta-primary {
@@ -372,7 +378,10 @@
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
@@ -389,7 +398,10 @@
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
@@ -400,8 +412,9 @@
 
 .contact-info {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 3rem;
+  gap: 1rem 3rem;
 }
 
 .contact-item {
@@ -417,10 +430,6 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .container {
-    padding: 0 1rem;
-  }
-
   .hero h1 {
     font-size: 2.2rem;
   }
@@ -501,4 +510,22 @@
   .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
   .benefits-card { padding: 2.5rem 0 0; }
   .cta-panel { padding: 2rem 0 0; }
+}
+
+/* All-device pass: wider hero measure, capped heading icons,
+   closing CTA balanced in two columns and separated from the footer */
+.hero-content { max-width: 880px; }
+.hero-subtitle, .hero-description { max-width: 680px; }
+h2 app-icon { width: 1.5rem; height: 1.5rem; flex: none; vertical-align: -0.3rem; }
+.cta-section { border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
+@media (min-width: 901px) {
+  .cta-section .cta-content {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+  .cta-section .cta-content h2 { grid-column: 1; grid-row: 1; }
+  .cta-section .cta-content p { grid-column: 1; grid-row: 2; }
+  .cta-section .cta-buttons { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .cta-section .contact-info { grid-column: 2; grid-row: 2; justify-content: flex-end; }
 }

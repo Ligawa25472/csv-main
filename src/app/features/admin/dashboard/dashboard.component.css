@@ -1,16 +1,15 @@
 /* Admin dashboard — solid navy header, open rows with hairline dividers. */
 
 .dashboard-container {
-  min-height: 100vh;
-  min-height: 100dvh;
   background: var(--surface-light);
   color: var(--ink);
+  padding-bottom: 3rem;
 }
 
 .dashboard-header {
   background: var(--brand);
   color: #fff;
-  padding: 1.25rem 2rem;
+  padding: 1.25rem max(2rem, calc((100% - 1200px) / 2 + 2rem));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -60,7 +59,7 @@
 .error-banner {
   background: #fef2f2;
   color: #991b1b;
-  padding: 0.875rem 2rem;
+  padding: 0.875rem max(2rem, calc((100% - 1200px) / 2 + 2rem));
   font-size: 0.9375rem;
   line-height: 1.55;
 }
@@ -69,8 +68,8 @@
   display: flex;
   gap: 0.25rem;
   background: transparent;
-  border-bottom: 1px solid var(--border);
-  padding: 0 2rem;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0 max(2rem, calc((100% - 1200px) / 2 + 2rem));
   overflow-x: auto;
 }
 
@@ -89,6 +88,8 @@
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
+.tab-button:first-child { padding-left: 0; }
+
 .tab-button.active {
   color: var(--brand);
   border-bottom-color: var(--accent);
@@ -99,7 +100,7 @@
 }
 
 .tab-content {
-  padding: 2rem;
+  padding: 2rem max(2rem, calc((100% - 1200px) / 2 + 2rem));
 }
 
 .loading,
@@ -124,7 +125,7 @@
   border-radius: 0;
   box-shadow: none;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .card-header {
@@ -251,7 +252,7 @@
 }
 
 .action-btn {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 44px;
   padding: 0.625rem 0.875rem;
   background: #fff;
@@ -273,30 +274,40 @@
 
 @media (max-width: 768px) {
   .dashboard-header {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 0.875rem;
-    padding: 1.25rem 1rem;
+    padding: 1.25rem;
   }
 
   .error-banner {
-    padding: 0.875rem 1rem;
+    padding: 0.875rem 1.25rem;
   }
 
+  .tabs {
+    padding: 0 1.25rem;
+  }
+
+  .tab-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
   .messages-grid,
   .bookings-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .tabs {
-    padding: 0 1rem;
-  }
-
-  .tab-content {
-    padding: 1.25rem 1rem;
+@media (max-width: 560px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .logout-button {
     width: 100%;
   }
 }
+
+/* Explicit icon sizes (host is 1em) */
+.phone app-icon, .action-btn app-icon { width: 16px; height: 16px; vertical-align: -2px; }

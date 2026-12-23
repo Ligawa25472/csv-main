@@ -159,8 +159,11 @@ const ICONS: IconPaths = {
       :host {
         display: inline-flex;
         flex: none;
-        width: 1em;
-        height: 1em;
+        /* 1em lets callers size icons via font-size, but cap it so a
+           large-font parent (e.g. hero CTA) cannot blow the icon up
+           to hundreds of px. Explicit width/height on the host still wins. */
+        width: min(1em, 2.5rem);
+        height: min(1em, 2.5rem);
         line-height: 0;
         vertical-align: middle;
       }

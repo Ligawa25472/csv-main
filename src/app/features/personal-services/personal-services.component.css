@@ -3,7 +3,7 @@
   background-color: var(--brand);
   background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1311977471-612x612.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   position: relative;
   overflow: hidden;
   min-height: 350px;
@@ -27,7 +27,7 @@
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 800px;
   margin: 0;
   position: relative;
   z-index: 1;
@@ -99,7 +99,7 @@
   background: transparent;
   color: var(--brand);
   border-radius: 0;
-  font-size: 1.4rem;
+  font-size: 2rem;
 }
 
 .service-title {
@@ -240,7 +240,6 @@
   .cta-buttons .cta-secondary { width: 100%; flex: none; }
 }
 
-.cta-buttons { margin-inline: auto; }
 
 .hero .container { width: 100%; }
 
@@ -267,4 +266,16 @@
   .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
   .benefits-card { padding: 2.5rem 0 0; }
   .cta-panel { padding: 2rem 0 0; }
+}
+
+/* Card rows share baselines; heading icons capped like other pages */
+h2 app-icon { width: 1.5rem; height: 1.5rem; flex: none; vertical-align: -0.3rem; }
+@media (min-width: 901px) {
+  .services-grid { row-gap: 1.5rem; }
+  .service-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+  .service-link { padding-bottom: 2rem; }
 }

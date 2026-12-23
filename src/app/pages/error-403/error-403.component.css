@@ -1,13 +1,11 @@
 /* Error 403 — plain, solid colours, centred message. */
 
 .error-container {
-  min-height: 100vh;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
   justify-content: center;
   background: var(--surface);
-  padding: 2rem 1rem;
+  padding: clamp(3.5rem, 10vh, 6rem) 1.25rem;
 }
 
 .error-content {
@@ -91,12 +89,13 @@
 }
 
 .error-info {
-  margin-top: 2rem;
+  margin-top: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--hairline);
 }
 
 .text-muted {
+  margin-inline: auto;
   color: var(--body-light);
   font-size: 0.9375rem;
   line-height: 1.6;

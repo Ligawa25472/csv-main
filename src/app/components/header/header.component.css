@@ -7,8 +7,7 @@
   top: 0;
   z-index: 1000;
 }
-.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--spacing-5); }
-@media (min-width: 768px) { .container { padding: 0 var(--spacing-8); } }
+/* Container inherited from global styles.css — one edge for the whole site. */
 .header-content {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 68px; gap: var(--spacing-4);
@@ -22,7 +21,7 @@
 
 /* Phone: a plain, clearly tappable text link */
 .phone-number {
-  display: none; align-items: center; min-height: 44px; padding: 0 var(--spacing-2);
+  display: none; align-items: center; min-height: 44px; padding: 0 0 0 var(--spacing-2);
   color: var(--brand); font-weight: 600; font-size: 0.9375rem; white-space: nowrap;
 }
 .phone-number:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
@@ -147,6 +146,17 @@
   .mobile-menu-btn, .nav-mobile { display: none; }
 }
 @media (min-width: 1024px) { .nav-desktop { gap: var(--spacing-8); } }
+@media (min-width: 768px) {
+  /* Nav and call grouped at the right with one consistent gap;
+     space-between across three unequal items gave uneven gaps. */
+  .nav-desktop { margin-left: auto; }
+  .header-content { height: 80px; } /* exact, so nav underline lands on the header border */
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header-cta { display: none; } /* phone + menu both hidden here: no phantom gap */
+}
+.phone-icon-link app-icon { width: 20px; height: 20px; }
+.mobile-menu-btn app-icon, .close-btn app-icon { width: 24px; height: 24px; }
 
 /* Mobile enhancement pass */
 .phone-icon-link {

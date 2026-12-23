@@ -3,6 +3,7 @@
    dividers only — no boxed panels (reduced-frames direction). */
 .footer {
   background: var(--brand);
+  border-top: 1px solid rgba(255, 255, 255, 0.16); /* separates dark CTA sections above */
   color: rgba(255, 255, 255, 0.88);
   /* Bottom clearance at every width so the fixed WhatsApp button
      never covers footer content at page end. */
@@ -23,7 +24,7 @@
   align-items: start;
 }
 .footer-brand { display: grid; gap: var(--spacing-5); align-content: start; }
-.footer-logo { display: flex; align-items: center; }
+.footer-logo { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); }
 .footer-blurb {
   max-width: 38ch; margin: 0;
   color: rgba(255, 255, 255, 0.82); line-height: 1.65; font-size: 0.9375rem;
@@ -35,11 +36,11 @@
   min-height: 44px; padding: var(--spacing-2) 0;
   color: rgba(255, 255, 255, 0.88);
 }
-.footer-contact-row app-icon { color: rgba(255, 255, 255, 0.7); flex-shrink: 0; margin-top: 2px; }
+.footer-contact-row app-icon { width: 18px; height: 18px; color: rgba(255, 255, 255, 0.7); flex-shrink: 0; margin-top: 2px; }
 .footer-contact-row span { line-height: 1.55; font-size: 0.9375rem; overflow-wrap: anywhere; }
 
 /* Social: clean glyphs, optically aligned with the text edge */
-.footer-social { display: flex; flex-wrap: wrap; gap: var(--spacing-1); margin-left: -12px; }
+.footer-social { display: flex; flex-wrap: wrap; gap: var(--spacing-1); margin: 0; }
 .footer-social a {
   width: 44px; height: 44px; padding: 0; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
@@ -49,6 +50,7 @@
 }
 .footer-social a:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
 .footer-social svg { width: 20px; height: 20px; display: block; }
+.footer-social .social-facebook svg { width: 22px; height: 22px; } /* narrower glyph, optically matched */
 
 .footer-col h3 {
   font-size: 0.8125rem; font-weight: 700; color: var(--white);
@@ -67,7 +69,7 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--spacing-5) var(--spacing-8);
   margin-top: var(--spacing-12);
-  padding: var(--spacing-8) 6rem var(--spacing-8) 0; /* right reserve clears WhatsApp/QR stack */
+  padding: var(--spacing-8) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 .footer-cta-text h3 { margin: 0 0 var(--spacing-1); font-size: 1.125rem; color: var(--white); }
@@ -81,6 +83,7 @@
   cursor: pointer; position: relative; z-index: 1;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
+.footer a.footer-cta-button app-icon { width: 18px; height: 18px; }
 .footer a.footer-cta-button:hover { background: var(--brand-100); color: var(--brand-dark); text-decoration: none; }
 .footer a.footer-cta-button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 
@@ -95,9 +98,11 @@
   color: rgba(255, 255, 255, 0.6);
 }
 .credentials-list {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--spacing-3) var(--spacing-8);
 }
+.credentials-list li { grid-column: span 2; }
+.credentials-list li:nth-child(4), .credentials-list li:nth-child(5) { grid-column: span 3; }
 .credentials-list li {
   display: flex; align-items: flex-start; gap: var(--spacing-2);
   font-size: 0.875rem; line-height: 1.55; color: rgba(255, 255, 255, 0.78);
@@ -114,12 +119,27 @@
 }
 .footer-copyright { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: 0.875rem; }
 
+/* Right reserve only where the fixed WhatsApp/QR stack can actually
+   reach the container (viewport under ~1296px); on wide screens the
+   consultation button sits flush with the columns' right edge. */
+@media (min-width: 769px) and (max-width: 1295px) {
+  .footer-cta-row { padding-right: 6rem; }
+  /* Stack is 132px tall from the viewport bottom; clear it fully so
+     the credentials strip is never covered at page end. */
+  .footer { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1296px) {
+  .footer { padding-bottom: var(--spacing-12); }
+}
+
 /* ---- Tablet ---- */
 @media (max-width: 1024px) {
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
   .footer-blurb { max-width: 56ch; }
   .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .credentials-list li, .credentials-list li:nth-child(4),
+  .credentials-list li:nth-child(5) { grid-column: span 1; }
 }
 
 /* ---- Mobile ---- */
@@ -142,6 +162,8 @@
   }
   .footer a.footer-cta-button { width: auto; max-width: 100%; }
   .credentials-list { grid-template-columns: 1fr; }
+  .credentials-list li, .credentials-list li:nth-child(4),
+  .credentials-list li:nth-child(5) { grid-column: span 1; }
 }
 @media (max-width: 480px) {
   .footer-col li a { font-size: 0.875rem; }

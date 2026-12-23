@@ -3,7 +3,7 @@
   background-color: var(--brand);
   background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1406088800-612x612.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   position: relative;
   overflow: hidden;
   min-height: 350px;
@@ -284,4 +284,14 @@
   .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
   .benefits-card { padding: 2.5rem 0 0; }
   .cta-panel { padding: 2rem 0 0; }
+}
+
+/* All-device pass: hero text measure matches business pages;
+   page-body uses the same mobile section padding as -section pages */
+.hero-content { max-width: 800px; }
+.hero .hero-subtitle { max-width: 680px; }
+.hero .bg-image { background-position: center 30%; }
+.page-grid, .info-grid { align-items: start; }
+@media (max-width: 768px) {
+  .page-body { padding: 3rem 0; }
 }

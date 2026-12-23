@@ -1,13 +1,11 @@
 /* Error 404 — plain, solid colours, centred message. */
 
 .error-container {
-  min-height: 100vh;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
   justify-content: center;
   background: var(--surface);
-  padding: 2rem 1rem;
+  padding: clamp(3.5rem, 10vh, 6rem) 1.25rem;
 }
 
 .error-content {
@@ -45,7 +43,7 @@
   display: flex;
   gap: 1rem;
   justify-content: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   flex-wrap: wrap;
 }
 
@@ -92,10 +90,11 @@
 }
 
 .error-links {
-  margin-top: 2.5rem;
+  max-width: 480px;
+  margin: 0 auto;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  text-align: left;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
 }
 
 .error-links h3 {
@@ -112,6 +111,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.25rem 1.5rem;
+  justify-items: center;
 }
 
 .error-links li {
