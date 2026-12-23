@@ -906,13 +906,6 @@ section>.container{position:relative;z-index:1}
   transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .service-card:hover,.benefit-card:hover,.credential-item:hover,.highlight-card:hover,.feature-card:hover,.software-card:hover,.contact-method:hover,.review-panel:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(12,45,72,.12)!important}
 .service-card:hover::before,.benefit-card:hover::before,.feature-card:hover::before{transform:scale(1.05)}
-.service-card:nth-child(6n+1)::before,.benefit-card:nth-child(6n+1)::before,.feature-card:nth-child(6n+1)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(15,118,110,.25)),url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=75&auto=format&fit=crop")}
-.service-card:nth-child(6n+2)::before,.benefit-card:nth-child(6n+2)::before,.feature-card:nth-child(6n+2)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(245,158,11,.25)),url("https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=75&auto=format&fit=crop")}
-.service-card:nth-child(6n+3)::before,.benefit-card:nth-child(6n+3)::before,.feature-card:nth-child(6n+3)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(231,111,81,.25)),url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=75&auto=format&fit=crop")}
-.service-card:nth-child(6n+4)::before,.benefit-card:nth-child(6n+4)::before,.feature-card:nth-child(6n+4)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(20,184,166,.25)),url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=75&auto=format&fit=crop")}
-.service-card:nth-child(6n+5)::before,.benefit-card:nth-child(6n+5)::before,.feature-card:nth-child(6n+5)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(245,158,11,.25)),url("https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=75&auto=format&fit=crop")}
-.service-card:nth-child(6n)::before,.benefit-card:nth-child(6n)::before,.feature-card:nth-child(6n)::before{background-image:linear-gradient(rgba(12,45,72,.12),rgba(15,118,110,.25)),url("https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=75&auto=format&fit=crop")}
-.credential-item::before,.highlight-card::before,.report-card::before,.scheme-card::before,.qualification-card::before{height:120px;background-image:linear-gradient(rgba(12,45,72,.1),rgba(245,158,11,.3)),url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=75&auto=format&fit=crop")}
 .service-icon,.benefit-icon,.credential-icon,.highlight-icon,.qual-icon,.feature-mark{width:44px!important;height:44px!important;border-radius:12px!important;display:grid!important;place-items:center;background:linear-gradient(135deg,#f59e0b,#e76f51)!important;color:#fff!important;box-shadow:none;margin-bottom:14px}
 .service-link{font-weight:800;color:var(--teal)!important}
 /* Software wordmark tiles */
@@ -1001,3 +994,63 @@ section:not(.hero):not(.cta-dark) .cta-secondary{border-color:#0f766e!important;
 
 .hero-photo{order:2}.hero-content{order:1}.hero-aside{order:3}
 .what-happens-next{background:linear-gradient(135deg,rgba(236,253,245,.8),rgba(255,247,237,.8));border-radius:14px;padding:20px;margin:20px 0}
+
+/* De-recycle + layout fixes: unique banner/hero photos only.
+   Card photo headers removed (they recycled 6 images everywhere,
+   left blank tops while loading, and broke card row alignment). */
+.service-card::before,.benefit-card::before,.credential-item::before,.highlight-card::before,.feature-card::before,.report-card::before,.scheme-card::before,.qualification-card::before{content:none!important;display:none!important}
+.service-card,.benefit-card,.feature-card{display:flex!important;flex-direction:column}
+.service-card .service-link,.service-card a:last-child{margin-top:auto}
+.service-features{margin-bottom:1.5rem!important}
+.services-grid{align-items:stretch}
+/* Reserve image space, tinted placeholder, no blank pop-in */
+.hero-photo,.visual-banner{background:linear-gradient(135deg,#ccfbf1,#fef3c7)}
+.hero-photo{aspect-ratio:4/3}
+.hero-photo img{height:100%!important;min-height:300px}
+.visual-banner{aspect-ratio:21/9}
+.visual-banner img{height:100%!important}
+.cta-section .visual-banner{aspect-ratio:auto;height:190px}
+.cta-section .visual-banner img{height:190px!important}
+/* Reveal: content never starts invisible/washed out */
+.js-reveal section:not(.hero),.js-reveal .service-card,.js-reveal .benefit-card,.js-reveal .visual-banner{opacity:1!important;transform:translateY(14px)}
+.js-reveal section.revealed,.js-reveal .service-card.revealed,.js-reveal .benefit-card.revealed,.js-reveal .visual-banner.revealed{opacity:1!important;transform:none;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.js-reveal .hero{opacity:1!important;transform:none!important}
+.hero-photo{animation:none!important}
+.hero-photo img{animation:none!important}
+/* About Our Story / Team: banner fills left column, text right, no empty 2/3 */
+@media(min-width:901px){
+ .story-section .container,.team-section .container{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(2rem,5vw,4rem)!important;align-items:center!important}
+ .story-section .visual-banner,.team-section .visual-banner{grid-column:1;grid-row:1/span 2;margin:0!important;height:100%;min-height:320px;aspect-ratio:auto}
+ .story-section .section-header,.team-section .section-header{grid-column:2;grid-row:1;margin-bottom:0!important}
+ .story-section .story-content,.team-section .team-content{grid-column:2;grid-row:2;max-width:none!important}
+}
+/* Mobile ~375px: no overflow, shorter hero, floating buttons clear of content */
+@media(max-width:480px){
+ html,body{overflow-x:hidden}
+ .hero{padding:2.5rem 0!important}
+ .hero h1{font-size:2.1rem!important}
+ .hero-photo{aspect-ratio:16/10}
+ .hero-photo img{min-height:210px}
+ .visual-banner{aspect-ratio:16/10}
+ .services-grid,.benefits-grid,.features-grid{grid-template-columns:1fr!important}
+ .footer{padding-bottom:96px}
+}
+
+/* Scroll/button responsiveness fixes */
+html{scroll-behavior:auto!important;scroll-padding-top:96px}
+body{overflow-x:clip}
+@media(max-width:480px){html{overflow-x:visible}body{overflow-x:clip}}
+.header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.cta-secondary{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+section::after{pointer-events:none!important;z-index:0}
+a,button,input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button{position:relative;z-index:2;cursor:pointer}
+.hero-photo img,.visual-banner img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.floating-qr-container{pointer-events:none}
+.floating-qr-container a,.floating-qr-container button,.floating-qr-container .qr-card{pointer-events:auto}
+/* Reveal only small elements, never whole sections (transform on sections
+   broke sticky/fixed children and caused scroll repaint jank) */
+.js-reveal section{opacity:1!important;transform:none!important;transition:none!important}
+@media(hover:none){
+ .service-card:hover,.benefit-card:hover,.feature-card:hover,.visual-banner:hover img,.cta-primary:hover,.btn-primary:hover{transform:none!important}
+}

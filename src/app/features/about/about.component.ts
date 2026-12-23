@@ -23,26 +23,26 @@ export class AboutComponent implements AfterViewInit {
   values = [
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1129810557-612x612.jpg',
+        'https://images.unsplash.com/photo-1574607383476-f517f260d30b?w=900&q=80&auto=format&fit=crop',
       title: 'Affordability',
       description: 'Transparent pricing with no hidden fees.',
     },
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1311977471-612x612.jpg',
+        'https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=900&q=80&auto=format&fit=crop',
       title: 'Growth-Focused Advice',
       description: 'We go beyond compliance to help you grow.',
     },
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1330234595-612x612.jpg',
+        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&q=80&auto=format&fit=crop',
       title: 'Local Expertise',
       description:
         'Deep understanding of the West Midlands business landscape.',
     },
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1338373163-612x612.jpg',
+        'https://images.unsplash.com/photo-1462899006636-339e08d1844e?w=900&q=80&auto=format&fit=crop',
       title: 'Personal Service',
       description: "You'll always deal with someone who knows your business.",
     },

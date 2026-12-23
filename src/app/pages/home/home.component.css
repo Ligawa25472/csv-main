@@ -7,7 +7,6 @@
 /* ========== HERO SECTION ========== */
 .hero {
   background-color: var(--brand);
-  background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-941729686-612x612.jpg');
   background-size: cover;
   background-position: center;
   color: var(--white);
