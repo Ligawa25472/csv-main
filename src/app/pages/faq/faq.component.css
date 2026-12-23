@@ -375,3 +375,12 @@
   .faq-section, .cta-section { padding: 3rem var(--spacing-6); }
   .cta-primary, .cta-secondary { min-height: 48px; }
 }
+
+/* Mobile enhancement pass */
+/* Long answers must never be clipped by a fixed max-height */
+.accordion-item.open .accordion-content { max-height: none; }
+.faq-header a, .accordion-body a { padding-block: 0.625rem; margin-block: -0.625rem; }
+@media (max-width: 768px) {
+  .container { padding: 0 var(--spacing-5); }
+  .faq-section, .cta-section { padding: 2.5rem 0; }
+}

@@ -428,3 +428,14 @@
   .cta-buttons { align-items: stretch; }
   .cta-buttons a { max-width: none; }
 }
+
+/* Mobile enhancement pass */
+@media (max-width: 900px) {
+  .benefits-content, .cis-content { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 768px) {
+  .planning-area-card, .frequency-card, .report-card, .info-card, .scheme-card,
+  .account-type-card, .benefits-card, .stats-card, .info-panel, .cta-panel {
+    padding: var(--spacing-5);
+  }
+}

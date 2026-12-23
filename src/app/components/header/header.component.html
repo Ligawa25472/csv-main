@@ -40,7 +40,8 @@
 
       <div class="header-cta">
         <a href="tel:07551551717" class="phone-number">Call 07551551717</a>
-        <button type="button" class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-controls="mobile-nav" aria-label="Open menu"><app-icon name="menu"></app-icon></button>
+        <a href="tel:07551551717" class="phone-icon-link" aria-label="Call MNA Accounting"><app-icon name="phone"></app-icon></a>
+        <button type="button" class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-controls="mobile-nav" [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"><app-icon name="menu"></app-icon></button>
       </div>
     </div>
 
@@ -49,52 +50,52 @@
     <nav id="mobile-nav" class="nav-mobile" role="navigation" [class.active]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen">
       <div class="mobile-menu-header">
         <span>Menu</span>
-        <button type="button" class="close-btn" (click)="closeMenu()" aria-label="Close menu"><app-icon name="close"></app-icon></button>
+        <button type="button" class="close-btn" (click)="closeMenu(true)" aria-label="Close menu"><app-icon name="close"></app-icon></button>
       </div>
-      <a routerLink="/home" (click)="closeMenu()">Home</a>
-      <a routerLink="/about" (click)="closeMenu()">About Us</a>
+      <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
       <div class="mobile-section">
         <span class="section-title">Business Services</span>
-        <a routerLink="/business/corporation-tax" (click)="closeMenu()"
+        <a routerLink="/business/corporation-tax" routerLinkActive="active" (click)="closeMenu()"
           >Corporation Tax</a
         >
-        <a routerLink="/business/vat-returns" (click)="closeMenu()"
+        <a routerLink="/business/vat-returns" routerLinkActive="active" (click)="closeMenu()"
           >VAT Returns</a
         >
-        <a routerLink="/business/payroll-cis" (click)="closeMenu()"
+        <a routerLink="/business/payroll-cis" routerLinkActive="active" (click)="closeMenu()"
           >Payroll & CIS</a
         >
-        <a routerLink="/business/bookkeeping" (click)="closeMenu()"
+        <a routerLink="/business/bookkeeping" routerLinkActive="active" (click)="closeMenu()"
           >Bookkeeping</a
         >
-        <a routerLink="/business/year-end-accounts" (click)="closeMenu()"
+        <a routerLink="/business/year-end-accounts" routerLinkActive="active" (click)="closeMenu()"
           >Year End Accounts</a
         >
-        <a routerLink="/business/management-accounts" (click)="closeMenu()"
+        <a routerLink="/business/management-accounts" routerLinkActive="active" (click)="closeMenu()"
           >Management Accounts</a
         >
-        <a routerLink="/business/tax-planning" (click)="closeMenu()"
+        <a routerLink="/business/tax-planning" routerLinkActive="active" (click)="closeMenu()"
           >Tax Planning</a
         >
-        <a routerLink="/business/companies-house" (click)="closeMenu()"
+        <a routerLink="/business/companies-house" routerLinkActive="active" (click)="closeMenu()"
           >Companies House Director Verification</a
         >
       </div>
       <div class="mobile-section">
         <span class="section-title">Personal Services</span>
-        <a routerLink="/personal/self-assessment" (click)="closeMenu()"
+        <a routerLink="/personal/self-assessment" routerLinkActive="active" (click)="closeMenu()"
           >Self Assessment</a
         >
-        <a routerLink="/personal/capital-gains-tax" (click)="closeMenu()"
+        <a routerLink="/personal/capital-gains-tax" routerLinkActive="active" (click)="closeMenu()"
           >Capital Gains Tax</a
         >
-        <a routerLink="/personal/tax-planning" (click)="closeMenu()"
+        <a routerLink="/personal/tax-planning" routerLinkActive="active" (click)="closeMenu()"
           >Personal Tax Planning</a
         >
-        <a routerLink="/personal/cis" (click)="closeMenu()">CIS Refunds</a>
-        <a routerLink="/personal/making-tax-digital" (click)="closeMenu()">Making Tax Digital MTD</a>
+        <a routerLink="/personal/cis" routerLinkActive="active" (click)="closeMenu()">CIS Refunds</a>
+        <a routerLink="/personal/making-tax-digital" routerLinkActive="active" (click)="closeMenu()">Making Tax Digital MTD</a>
       </div>
-      <a routerLink="/contact" (click)="closeMenu()">Contact</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
     </nav>
   </div>
 </header>

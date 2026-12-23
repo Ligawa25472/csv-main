@@ -178,3 +178,15 @@
   .footer-container, .container { padding: 0 var(--spacing-5); }
   .footer-support-card, .credential-badge { padding: var(--spacing-5); }
 }
+
+/* Mobile enhancement pass */
+.footer-bottom { display: block; }
+.footer-col li a { width: 100%; min-height: 44px; }
+.footer-support-card a, .footer-legal-links a, .admin-link { min-height: 44px; }
+.footer-contact-row span, .footer-support-card a, .badge-value { overflow-wrap: anywhere; }
+.footer-social a, .social-icon-link, .footer-logo img { flex: none; }
+.footer { padding-bottom: calc(var(--spacing-8) + env(safe-area-inset-bottom)); }
+@media (max-width: 768px) {
+  /* Clear the floating WhatsApp button at page end */
+  .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}

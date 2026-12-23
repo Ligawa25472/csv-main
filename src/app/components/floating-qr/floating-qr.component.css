@@ -153,3 +153,17 @@
   .qr-card, .whatsapp-link, .qr-close { transition: none; }
   .qr-card { transform: none; }
 }
+
+/* Mobile enhancement pass */
+.floating-qr-container {
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  right: calc(1.5rem + env(safe-area-inset-right));
+}
+@media (max-width: 768px) {
+  .floating-qr-container {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    right: calc(1rem + env(safe-area-inset-right));
+  }
+}
+.qr-open-btn { min-height: 44px; font-size: 0.8125rem; }
+.qr-card { width: min(320px, calc(100vw - 3rem)); max-height: calc(100dvh - 7rem); overflow-y: auto; }

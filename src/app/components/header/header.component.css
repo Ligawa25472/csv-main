@@ -148,3 +148,27 @@
   .mobile-menu-btn, .nav-mobile { display: none; }
 }
 @media (min-width: 1024px) { .nav-desktop { gap: var(--spacing-8); } }
+
+/* Mobile enhancement pass */
+.phone-icon-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--brand);
+}
+.phone-icon-link:hover { background: var(--brand-50); text-decoration: none; }
+@media (min-width: 480px) { .phone-icon-link { display: none; } }
+.mobile-menu-header { position: sticky; top: 0; background: var(--white); z-index: 1; }
+.nav-mobile {
+  height: 100vh; height: 100dvh; overscroll-behavior: contain;
+  padding-bottom: calc(var(--spacing-8) + env(safe-area-inset-bottom));
+  padding-left: env(safe-area-inset-left);
+}
+.section-title { font-size: 0.8125rem; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .phone-number { display: none; }
+  .nav-desktop { gap: var(--spacing-4); }
+  .nav-desktop > a, .dropdown-toggle { font-size: 0.875rem; }
+}
+@media (min-width: 768px) {
+  .dropdown-menu { max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; }
+}

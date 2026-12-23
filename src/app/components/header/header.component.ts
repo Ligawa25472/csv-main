@@ -20,6 +20,9 @@ export class HeaderComponent implements OnDestroy {
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
     this.syncBodyScroll();
+    if (this.isMenuOpen) {
+      this.focusSoon('.nav-mobile .close-btn');
+    }
   }
 
   toggleDropdown(menu: string, event: Event) {
@@ -64,9 +67,20 @@ export class HeaderComponent implements OnDestroy {
     this.suppressedDropdown = null;
   }
 
-  closeMenu() {
+  closeMenu(returnFocus = false) {
     this.isMenuOpen = false;
     this.syncBodyScroll();
+    if (returnFocus) {
+      this.focusSoon('.mobile-menu-btn');
+    }
+  }
+
+  private focusSoon(selector: string) {
+    if (typeof document === 'undefined') return;
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(selector);
+      el?.focus({ preventScroll: true });
+    }, 0);
   }
 
   @HostListener('document:click', ['$event'])
@@ -84,7 +98,7 @@ export class HeaderComponent implements OnDestroy {
       this.activeDropdown = null;
     }
     if (this.isMenuOpen) {
-      this.closeMenu();
+      this.closeMenu(true);
     }
   }
 

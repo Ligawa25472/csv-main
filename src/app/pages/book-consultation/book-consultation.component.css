@@ -589,3 +589,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile enhancement pass */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .booking-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
