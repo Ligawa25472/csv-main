@@ -25,8 +25,8 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     document.documentElement.classList.add('js-reveal');
     this.observer = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('revealed'); this.observer?.unobserve(e.target); }
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    const scan = () => document.querySelectorAll('section,.service-card,.benefit-card,.visual-banner').forEach(el => { if (!el.classList.contains('revealed')) this.observer?.observe(el); });
+    }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+    const scan = () => document.querySelectorAll('.service-card,.benefit-card,.visual-banner').forEach(el => { if (!el.classList.contains('revealed')) this.observer?.observe(el); });
     scan();
     this.sub = this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(scan, 60));
   }

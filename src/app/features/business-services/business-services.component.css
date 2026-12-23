@@ -12,7 +12,6 @@
 /* Hero Section */
 .hero {
   background-color: var(--brand);
-  background-image: url('https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1311977471-612x612.jpg');
   background-size: cover;
   background-position: center 30%;
   color: white;
@@ -499,12 +498,6 @@ h2 app-icon { width: 1.5rem; height: 1.5rem; flex: none; vertical-align: -0.3rem
 
 @media (min-width: 640px) {
   .services-grid { row-gap: 1.25rem; }
-  .service-card {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    row-gap: 1.25rem;
-  }
-  .service-header, .service-description, .service-features { margin-bottom: 0; }
-  .service-link { padding-bottom: 2.25rem; }
+  .service-card { display: flex; flex-direction: column; height: 100%; }
+  .service-link { margin-top: auto; padding-top: 1rem; }
 }

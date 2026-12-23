@@ -17,6 +17,9 @@ export class HeaderComponent implements OnDestroy {
     this.routerSub = this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => {
       if (this.activeDropdown) this.suppressedDropdown = this.activeDropdown;
       this.activeDropdown = null;
+      // Never leave mobile menu / body scroll-lock behind after navigation
+      if (this.isMenuOpen) this.closeMenu();
+      if (typeof document !== 'undefined') document.body.classList.remove('no-scroll');
     });
   }
   isMenuOpen = false;
