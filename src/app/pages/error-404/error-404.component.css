@@ -67,16 +67,15 @@
 .btn-primary {
   background: var(--brand);
   color: #fff;
-  border: 1px solid var(--brand);
+  border: none;
 }
 
 .btn-primary:hover {
   background: var(--brand-dark);
-  border-color: var(--brand-dark);
 }
 
 .btn-secondary {
-  background: #fff;
+  background: transparent;
   color: var(--brand);
   border: 1px solid var(--line-strong);
 }

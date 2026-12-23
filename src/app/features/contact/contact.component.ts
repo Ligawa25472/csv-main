@@ -188,27 +188,21 @@ export class ContactComponent {
       name: 'LinkedIn',
       handle: 'MNA Accounting LTD',
       url: SITE.social.linkedin,
-      imageUrl: '/images/social-linkedin.jpg',
     },
     {
       name: 'Instagram',
       handle: '@MNA accounting LTD',
       url: SITE.social.instagram,
-      imageUrl: '/images/social-instagram.png',
     },
     {
       name: 'Facebook',
       handle: 'MNA Accounting LTD',
       url: SITE.social.facebook,
-      imageUrl: '/images/social-facebook.jpg',
     },
     {
       name: 'WhatsApp',
       handle: SITE.phone,
       url: SITE.social.whatsapp,
-      // whatsapp-logo.png has a baked-in checkerboard background; this is
-      // the clean familiar WhatsApp logo.
-      imageUrl: '/images/social-whatsapp.png',
     },
   ];
 }

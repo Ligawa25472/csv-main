@@ -1,4 +1,4 @@
-/* Book consultation — restrained editorial: solid navy, bordered white cards, left-aligned copy. */
+/* Book consultation — open editorial: solid navy, unboxed rows, left-aligned copy. */
 
 .container {
   max-width: 1200px;
@@ -44,27 +44,26 @@
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .benefit-card {
-  background: #fff;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  background: transparent;
+  padding: 1.25rem 0 0;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
   text-align: left;
 }
 
 .benefit-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  margin: 0 0 1rem;
-  background: var(--brand-50);
-  border-radius: 8px;
+  display: block;
+  margin: 0 0 0.75rem;
+  background: transparent;
+  border-radius: 0;
   color: var(--brand);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .benefit-card h3 {
@@ -85,8 +84,6 @@
 .booking-section {
   padding: 3.5rem 0;
   background: var(--surface-light);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
 .booking-layout {
@@ -116,11 +113,11 @@
   display: flex;
   align-items: flex-start;
   gap: 0.875rem;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brand);
-  border-radius: 8px;
+  padding: 1.25rem 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
   margin-bottom: 1.75rem;
 }
 
@@ -188,11 +185,11 @@
 
 /* Form */
 .form-container {
-  background: #fff;
-  padding: 2rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(26, 42, 58, 0.05);
+  background: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .booking-form {
@@ -272,7 +269,7 @@
   background: var(--brand);
   color: #fff;
   padding: 0.75rem 1.5rem;
-  border: 1px solid var(--brand);
+  border: none;
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
@@ -287,7 +284,6 @@
 
 .submit-btn:hover:not(:disabled) {
   background: var(--brand-dark);
-  border-color: var(--brand-dark);
 }
 
 .submit-btn:focus-visible,
@@ -300,7 +296,6 @@
 
 .submit-btn:disabled {
   background: var(--muted-light);
-  border-color: var(--muted-light);
   color: var(--body-light);
   cursor: not-allowed;
 }
@@ -322,12 +317,12 @@
 
 .success-message {
   background: var(--success-bg);
-  border: 1px solid #a7d8bf;
+  border: none;
 }
 
 .error-message {
   background: #fef2f2;
-  border: 1px solid #f3c2c2;
+  border: none;
 }
 
 .success-icon,
@@ -500,12 +495,11 @@
 .cta-primary {
   background: var(--accent);
   color: #fff;
-  border: 1px solid var(--accent);
+  border: none;
 }
 
 .cta-primary:hover {
   background: var(--accent-dark);
-  border-color: var(--accent-dark);
 }
 
 .cta-secondary {
@@ -555,7 +549,7 @@
 
   .form-container {
     order: 1;
-    padding: 1.5rem 1.25rem;
+    padding: 0;
   }
 
   .form-row {
@@ -565,11 +559,11 @@
 
   .benefits-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    gap: 1.5rem 1.25rem;
   }
 
   .benefit-card {
-    padding: 1.25rem;
+    padding: 1.25rem 0 0;
   }
 
   .cta-buttons {

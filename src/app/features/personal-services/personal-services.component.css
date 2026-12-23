@@ -64,7 +64,7 @@
 
 .services-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 2.75rem 3rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -75,13 +75,14 @@
 }
 
 .service-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 2rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  box-shadow: none;
 }
 
 .service-header {
@@ -91,13 +92,13 @@
 }
 
 .service-icon {
-  width: 3rem;
-  height: 3rem;
+  width: auto;
+  height: auto;
   display: grid;
   place-items: center;
-  background: var(--brand-50);
+  background: transparent;
   color: var(--brand);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   font-size: 1.4rem;
 }
 
@@ -131,10 +132,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-50);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
   color: var(--accent-dark);
   font-size: 1rem;
 }
@@ -156,10 +157,12 @@
 }
 
 .benefits-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 2.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 2.5rem 0 0;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
 }
 
 .benefits-card h2 {
@@ -185,12 +188,12 @@
 }
 
 .benefit-icon {
-  width: 3rem;
-  height: 3rem;
+  width: auto;
+  height: auto;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-sm);
-  background: var(--brand-50);
+  border-radius: 0;
+  background: transparent;
   color: var(--brand);
   font-size: 1.2rem;
 }
@@ -210,7 +213,7 @@
 .hero h1 { color: #fff; }
 .hero .hero-subtitle { color: rgba(255, 255, 255, 0.94); line-height: 1.7; }
 
-/* Advisor/review CTA boxes: equal size, clear gap, full-width stack on phones.
+/* Advisor/review CTA buttons: equal size, clear gap, full-width stack on phones.
    !important beats the global .cta-primary/.cta-secondary colour rules so the
    primary box stays white-on-dark-hero. */
 .cta-buttons { gap: 1.5rem; max-width: 36rem; }
@@ -223,12 +226,12 @@
 .cta-buttons .cta-primary {
   background: #fff !important;
   color: var(--brand) !important;
-  border: 2px solid #fff !important;
+  border: 1px solid #fff !important;
 }
 .cta-buttons .cta-secondary {
   background: transparent !important;
   color: #fff !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
 }
 .cta-buttons .cta-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
 @media (max-width: 640px) {
@@ -247,7 +250,8 @@
   .hero h1 { font-size: 2rem; }
   .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
   section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
-  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .service-card, .software-card { padding: 0; }
+  .highlight-card, .aside-card { padding: 1.5rem 0 0; }
   .cta-primary, .cta-secondary, .btn { min-height: 48px; }
   .cta-buttons { align-items: stretch; }
   .cta-buttons a { max-width: none; }
@@ -258,8 +262,9 @@
   .benefits-content, .cis-content { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 768px) {
-  .planning-area-card, .frequency-card, .report-card, .info-card, .scheme-card,
-  .account-type-card, .benefits-card, .stats-card, .info-panel, .cta-panel {
-    padding: var(--spacing-5);
-  }
+  .planning-area-card, .frequency-card, .report-card, .scheme-card,
+  .account-type-card { padding: 0; }
+  .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
+  .benefits-card { padding: 2.5rem 0 0; }
+  .cta-panel { padding: 2rem 0 0; }
 }

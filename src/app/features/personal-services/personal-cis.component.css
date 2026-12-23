@@ -33,7 +33,7 @@
 .page-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.9fr;
-  gap: 2rem;
+  gap: 3rem;
 }
 
 @media (max-width: 840px) {
@@ -48,25 +48,28 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: 0;
 }
 
 .feature-block li,
 .aside-card li {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.85rem 0;
   line-height: 1.75;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .aside-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 2rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem 0 0;
   display: grid;
   gap: 1.5rem;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
 }
 
 .feature-section {
@@ -75,7 +78,7 @@
 
 .feature-grid {
   display: grid;
-  gap: 1rem;
+  gap: 2rem 2.5rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -89,18 +92,20 @@
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  padding: 1.5rem;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
 }
 
 .feature-mark {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: auto;
+  height: auto;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-sm);
-  background: var(--brand-50);
+  border-radius: 0;
+  background: transparent;
   color: var(--brand);
 }
 
@@ -147,7 +152,7 @@
   font-weight: 600;
   font-size: 1rem;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   cursor: pointer;
 }
 
@@ -174,7 +179,7 @@
 .cta-secondary {
   background: transparent;
   color: var(--white);
-  border-color: var(--white);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .cta-secondary:hover {
@@ -197,7 +202,7 @@
 .hero h1 { color: #fff; }
 .hero .hero-subtitle { color: rgba(255, 255, 255, 0.94); line-height: 1.7; }
 
-/* Advisor/review CTA boxes: equal size, clear gap, full-width stack on phones.
+/* Advisor/review CTA buttons: equal size, clear gap, full-width stack on phones.
    !important beats the global .cta-primary/.cta-secondary colour rules so the
    primary box stays white-on-dark-hero. */
 .cta-buttons { gap: 1.5rem; max-width: 36rem; }
@@ -210,12 +215,12 @@
 .cta-buttons .cta-primary {
   background: #fff !important;
   color: var(--brand) !important;
-  border: 2px solid #fff !important;
+  border: 1px solid #fff !important;
 }
 .cta-buttons .cta-secondary {
   background: transparent !important;
   color: #fff !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
 }
 .cta-buttons .cta-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
 @media (max-width: 640px) {
@@ -232,7 +237,8 @@
   .hero h1 { font-size: 2rem; }
   .section-header h2, .benefits-text h2, .cta-content h2, .software-section h2 { font-size: 1.5rem; }
   section[class*="-section"] { padding-top: 3rem; padding-bottom: 3rem; }
-  .service-card, .software-card, .highlight-card, .aside-card { padding: 1.5rem; }
+  .service-card, .software-card { padding: 0; }
+  .highlight-card, .aside-card { padding: 1.5rem 0 0; }
   .cta-primary, .cta-secondary, .btn { min-height: 48px; }
   .cta-buttons { align-items: stretch; }
   .cta-buttons a { max-width: none; }
@@ -243,8 +249,9 @@
   .benefits-content, .cis-content { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 768px) {
-  .planning-area-card, .frequency-card, .report-card, .info-card, .scheme-card,
-  .account-type-card, .benefits-card, .stats-card, .info-panel, .cta-panel {
-    padding: var(--spacing-5);
-  }
+  .planning-area-card, .frequency-card, .report-card, .scheme-card,
+  .account-type-card { padding: 0; }
+  .info-card, .stats-card, .info-panel { padding: 1.5rem 0 0; }
+  .benefits-card { padding: 2.5rem 0 0; }
+  .cta-panel { padding: 2rem 0 0; }
 }

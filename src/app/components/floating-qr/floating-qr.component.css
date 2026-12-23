@@ -38,18 +38,18 @@
 .qr-open-btn {
   min-height: 36px;
   padding: 0.4rem 0.8rem;
-  border: 1px solid var(--line-strong);
+  border: none;
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--brand-50);
   color: var(--brand);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
-.qr-open-btn:hover { background: var(--brand-50); border-color: var(--brand-300); }
+.qr-open-btn:hover { background: var(--brand-100); }
 
 /* QR card */
 .qr-card {
@@ -58,7 +58,8 @@
   right: 0;
   width: 320px;
   background: var(--white);
-  border: 1px solid var(--line);
+  /* Overlay panel: soft shadow alone defines it over the page */
+  border: none;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -76,18 +77,18 @@
   pointer-events: auto;
 }
 .qr-header {
-  background: var(--brand);
-  color: var(--white);
-  padding: var(--spacing-5) var(--spacing-6);
+  background: transparent;
+  color: var(--ink);
+  padding: var(--spacing-6) var(--spacing-6) 0;
   text-align: left;
 }
-.qr-header h3 { margin: 0; font-size: 1.0625rem; color: var(--white); }
-.qr-header p { margin: 0.25rem 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.85); }
+.qr-header h3 { margin: 0; font-size: 1.0625rem; color: var(--ink); }
+.qr-header p { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--body-light); }
 .qr-image-container {
-  padding: var(--spacing-6);
+  padding: var(--spacing-5) var(--spacing-6) 0;
   background: var(--white);
   text-align: center;
-  border-bottom: 1px solid var(--line);
+  border: none;
 }
 .qr-image { width: 100%; max-width: 220px; height: auto; margin: 0 auto; border-radius: var(--radius-sm); }
 .qr-instructions {
@@ -123,7 +124,7 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: var(--white);
+  color: var(--ink-secondary);
   font-size: 1.375rem;
   line-height: 1;
   cursor: pointer;
@@ -133,7 +134,7 @@
   transition: background-color var(--transition-fast);
   z-index: 10;
 }
-.qr-close:hover { background: rgba(255, 255, 255, 0.14); }
+.qr-close:hover { background: var(--brand-50); color: var(--ink); }
 
 .whatsapp-link:focus-visible,
 .qr-open-btn:focus-visible,
@@ -141,7 +142,7 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.qr-close:focus-visible { outline: 2px solid var(--white); outline-offset: -2px; }
+.qr-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 @media (max-width: 768px) {
   .qr-open-btn, .qr-card { display: none; }

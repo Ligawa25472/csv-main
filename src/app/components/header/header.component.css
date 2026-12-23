@@ -1,7 +1,8 @@
-/* Header: solid white, one bottom border, no blur or shadow tricks. */
+/* Header: solid white, a single hairline under the sticky bar
+   for orientation, no other framing. */
 .header {
   background: var(--white);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -15,8 +16,6 @@
 @media (min-width: 768px) { .header-content { min-height: 80px; gap: var(--spacing-6); } }
 .logo-section { display: flex; align-items: center; flex: 0 0 auto; min-width: 0; }
 .logo-link { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--radius-sm); }
-.logo { width: 48px; height: 48px; object-fit: contain; display: block; flex-shrink: 0; }
-@media (min-width: 768px) { .logo { width: 52px; height: 52px; } }
 .company-info { display: none; }
 .nav-desktop { display: none; }
 .header-cta { display: flex; align-items: center; gap: var(--spacing-3); flex-shrink: 0; }
@@ -30,13 +29,13 @@
 @media (min-width: 480px) { .phone-number { display: inline-flex; } }
 
 .mobile-menu-btn {
-  background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; border: none; border-radius: var(--radius);
   color: var(--brand); width: 44px; height: 44px; padding: 0;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 .mobile-menu-btn:hover, .mobile-menu-btn[aria-expanded="true"] {
-  background: var(--brand-50); border-color: var(--brand-300);
+  background: var(--brand-50);
 }
 .mobile-overlay {
   position: fixed; inset: 0; background: rgba(16, 30, 43, 0.5);
@@ -47,7 +46,7 @@
 /* Mobile navigation drawer */
 .nav-mobile {
   position: fixed; top: 0; left: 0; height: 100dvh; width: min(85%, 320px);
-  background: var(--white); border-right: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  background: var(--white); border: none; box-shadow: var(--shadow-lg);
   transform: translateX(-100%); visibility: hidden;
   transition: transform var(--transition-base), visibility 0s linear var(--transition-base);
   z-index: 1000; display: flex; flex-direction: column; overflow-y: auto;
@@ -56,13 +55,13 @@
 .nav-mobile.active { transform: translateX(0); visibility: visible; transition: transform var(--transition-base); }
 .mobile-menu-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: var(--spacing-3) var(--spacing-4); border-bottom: 1px solid var(--line);
+  padding: var(--spacing-3) var(--spacing-4);
 }
 .mobile-menu-header span {
   font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--ink);
 }
 .close-btn {
-  background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; border: none; border-radius: var(--radius);
   color: var(--ink-secondary); width: 44px; height: 44px; padding: 0;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
@@ -72,7 +71,6 @@
   display: flex; align-items: center; min-height: 48px;
   padding: var(--spacing-3) var(--spacing-4);
   color: var(--ink-secondary); font-weight: 500; font-size: 0.9375rem;
-  border-bottom: 1px solid var(--surface-2);
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 .nav-mobile a:hover, .nav-mobile a.active {
@@ -97,7 +95,8 @@
 .dropdown-menu {
   position: absolute; top: 100%; left: 0; min-width: 240px;
   padding: var(--spacing-2); background: var(--white);
-  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md);
+  /* Overlay: hairline + soft shadow keep it distinct from the page */
+  border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow-md);
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity var(--transition-fast), visibility var(--transition-fast);
   z-index: 100; display: none;
@@ -152,7 +151,7 @@
 /* Mobile enhancement pass */
 .phone-icon-link {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius);
+  width: 44px; height: 44px; border: none; border-radius: var(--radius);
   color: var(--brand);
 }
 .phone-icon-link:hover { background: var(--brand-50); text-decoration: none; }

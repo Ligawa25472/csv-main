@@ -1,4 +1,4 @@
-/* Admin dashboard — solid navy header, plain bordered cards, functional. */
+/* Admin dashboard — solid navy header, open rows with hairline dividers. */
 
 .dashboard-container {
   min-height: 100vh;
@@ -61,7 +61,6 @@
   background: #fef2f2;
   color: #991b1b;
   padding: 0.875rem 2rem;
-  border-bottom: 1px solid #f3c2c2;
   font-size: 0.9375rem;
   line-height: 1.55;
 }
@@ -69,7 +68,7 @@
 .tabs {
   display: flex;
   gap: 0.25rem;
-  background: #fff;
+  background: transparent;
   border-bottom: 1px solid var(--border);
   padding: 0 2rem;
   overflow-x: auto;
@@ -115,21 +114,21 @@
 .bookings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
-  gap: 1.25rem;
+  gap: 2rem 2.5rem;
 }
 
 .message-card,
 .booking-card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(26, 42, 58, 0.04);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-header {
-  padding: 1.125rem 1.25rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.125rem 0 0.75rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -161,42 +160,38 @@
   display: inline-block;
   flex-shrink: 0;
   padding: 0.25rem 0.625rem;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
   text-transform: capitalize;
-  background: var(--surface-light);
+  background: #fff;
   color: var(--body);
 }
 
 .status-new {
   background: var(--brand-50);
-  border-color: var(--brand-200);
   color: var(--brand);
 }
 
 .status-pending {
   background: #fffbeb;
-  border-color: #fde68a;
   color: #92400e;
 }
 
 .status-read {
-  background: var(--surface-light);
-  border-color: var(--border);
+  background: #fff;
   color: var(--body-light);
 }
 
 .status-confirmed {
   background: var(--success-bg);
-  border-color: #a7d8bf;
   color: #065f46;
 }
 
 .card-body {
-  padding: 1.25rem;
+  padding: 0 0 1rem;
 }
 
 .phone {
@@ -211,11 +206,10 @@
   font-size: 0.9375rem;
   line-height: 1.6;
   margin: 0 0 0.875rem;
-  padding: 0.75rem 0.875rem;
-  background: var(--surface-light);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brand);
-  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   overflow-wrap: anywhere;
 }
 
@@ -236,11 +230,10 @@
 }
 
 .notes {
-  padding: 0.75rem 0.875rem;
-  background: var(--surface-light);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brand);
-  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   margin-top: 0.5rem;
 }
 
@@ -251,8 +244,7 @@
 }
 
 .card-actions {
-  padding: 1rem 1.25rem;
-  border-top: 1px solid var(--border);
+  padding: 0 0 1.25rem;
   display: flex;
   gap: 0.625rem;
   flex-wrap: wrap;
