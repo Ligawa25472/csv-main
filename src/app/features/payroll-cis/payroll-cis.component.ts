@@ -40,7 +40,7 @@ export class PayrollCisComponent {
 
   benefits = [
     'Trusted by contractors and small to medium businesses',
-    'Local expertise with clients across Birmingham, Coventry, and the West Midlands',
+    'Local expertise with clients across Birmingham, Coventry, London, and the West Midlands',
     'Fixed-fee packages with no hidden costs',
     'Friendly, responsive service from a dedicated team',
   ];

@@ -97,19 +97,52 @@ const ICONS: IconPaths = {
     '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-  bell: '<circle cx="12" cy="12" r="9"/><path d="M8 13a4 4 0 0 0 8 0c0-3.31-1.79-6-4-6s-4 2.69-4 6"/><path d="M9 17h6">',
-  search: '<circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65">',
-  lightbulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10c.82.85 1.67 1.6 2 3v1h4v-1c.33-1.4 1.18-2.15 2-3a6 6 0 0 0-4-10z">',
-  rocket: '<path d="M5 16.18 4 20l3.82-1 5.5-5.5"/><path d="M10 9a5 5 0 1 1 5 5"/><path d="M12 2l3 3"/><path d="M13 3 9 7">',
-  diamond: '<path d="M12 2 22 12 12 22 2 12 12 2"/><path d="M2 12h20">',
-  tie: '<path d="M12 2 15 9 12 14 9 9 12 2"/><path d="M12 14v8">',
-  hammer: '<path d="M2 22 10 14"/><path d="M16 8 22 2l2 2-6 6-3 3-6 6-2-2 6-6 3-3">',
-  camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3"/><path d="M7 6h2">',
+  bell: '<circle cx="12" cy="12" r="9"/><path d="M8 13a4 4 0 0 0 8 0c0-3.31-1.79-6-4-6s-4 2.69-4 6"/><path d="M9 17h6"/>',
+  search: '<circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  lightbulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10c.82.85 1.67 1.6 2 3v1h4v-1c.33-1.4 1.18-2.15 2-3a6 6 0 0 0-4-10z"/>',
+  rocket: '<path d="M5 16.18 4 20l3.82-1 5.5-5.5"/><path d="M10 9a5 5 0 1 1 5 5"/><path d="M12 2l3 3"/><path d="M13 3 9 7"/>',
+  diamond: '<path d="M12 2 22 12 12 22 2 12 12 2"/><path d="M2 12h20"/>',
+  tie: '<path d="M12 2 15 9 12 14 9 9 12 2"/><path d="M12 14v8"/>',
+  hammer: '<path d="M2 22 10 14"/><path d="M16 8 22 2l2 2-6 6-3 3-6 6-2-2 6-6 3-3"/>',
+  camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3"/><path d="M7 6h2"/>',
   // Additional icons used in templates
   scale: '<path d="M6 21h12"/><path d="M12 3v18"/><path d="M4 10h4l2-4 2 4h4"/>',
   droplet: '<path d="M12 2s6 6 6 10a6 6 0 0 1-12 0c0-4 6-10 6-10z"/><circle cx="12" cy="14" r="1"/>',
   sparkles:
     '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+  // Previously missing keys (rendered blank) — same stroke style
+  verified:
+    '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  cloud:
+    '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  calendar:
+    '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  dollarSign:
+    '<line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  alertCircle:
+    '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>',
+  barChart2:
+    '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  barChart3:
+    '<path d="M3 3v18h18"/><line x1="18" y1="17" x2="18" y2="9"/><line x1="13" y1="17" x2="13" y2="5"/><line x1="8" y1="17" x2="8" y2="14"/>',
+  building2:
+    '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 17c.6-1.7 1.7-2.5 3-2.5s2.4.8 3 2.5"/><line x1="15" y1="9" x2="19" y2="9"/><line x1="15" y1="13" x2="19" y2="13"/>',
+  info: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8"/>',
+  messageCircle:
+    '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  fileCheck:
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+  smartphone:
+    '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/>',
+  video:
+    '<path d="m16 10 6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff:
+    '<path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>',
+  clipboard:
+    '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
 };
 
 @Component({
@@ -159,7 +192,8 @@ export class IconComponent {
 
   private render() {
     const iconKey = EMOJI_ICON_MAP[this._name] || this._name;
-    const path = ICONS[iconKey] || '';
+    // Unknown names fall back to a visible info glyph instead of a blank box
+    const path = ICONS[iconKey] || ICONS['info'];
     const markup = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">${path}</svg>`;
     this.svg = this.sanitizer.bypassSecurityTrustHtml(markup);
   }

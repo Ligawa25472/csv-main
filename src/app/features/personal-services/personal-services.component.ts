@@ -68,13 +68,14 @@ export class PersonalServicesComponent {
       icon: 'cloud',
       title: 'Making Tax Digital (MTD)',
       description:
-        'Stay compliant with HMRC&apos;s digital tax requirements. We make the transition to Making Tax Digital simple with expert guidance on software selection, digital record-keeping and quarterly submissions.',
+        "Stay compliant with HMRC's digital tax requirements. Making Tax Digital is changing the way businesses, self-employed individuals and landlords manage their tax affairs — we make the transition simple, from software selection and digital record keeping to quarterly submissions.",
       features: [
         'MTD registration and setup',
         'Cloud accounting software support',
         'Digital bookkeeping and record keeping',
         'Quarterly HMRC submissions',
         'Tax compliance reviews',
+        'Ongoing advice and support',
         'Xero, QuickBooks and cloud accounting assistance',
       ],
       link: '/personal/making-tax-digital',

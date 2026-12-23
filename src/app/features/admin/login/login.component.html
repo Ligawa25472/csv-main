@@ -44,7 +44,7 @@
             (click)="togglePasswordVisibility()"
             [disabled]="isLoading"
           >
-            {{ showPassword ? '🙈' : '👁️' }}
+            <app-icon [name]="showPassword ? 'eyeOff' : 'eye'"></app-icon>
           </button>
         </div>
       </div>

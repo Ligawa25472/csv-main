@@ -62,7 +62,7 @@
             (click)="togglePasswordVisibility()"
             [disabled]="isLoading"
           >
-            {{ showPassword ? '🙈' : '👁️' }}
+            <app-icon [name]="showPassword ? 'eyeOff' : 'eye'"></app-icon>
           </button>
         </div>
       </div>
@@ -86,7 +86,7 @@
             (click)="toggleConfirmPasswordVisibility()"
             [disabled]="isLoading"
           >
-            {{ showConfirmPassword ? '🙈' : '👁️' }}
+            <app-icon [name]="showConfirmPassword ? 'eyeOff' : 'eye'"></app-icon>
           </button>
         </div>
       </div>

@@ -53,14 +53,14 @@
         </div>
 
         <div class="card-body">
-          <p class="phone">📞 {{ msg.phone }}</p>
+          <p class="phone"><app-icon name="phone"></app-icon> {{ msg.phone }}</p>
           <div class="message-text">{{ msg.message }}</div>
           <p class="timestamp">{{ formatDate(msg.created_at) }}</p>
         </div>
 
         <div class="card-actions">
           <button class="action-btn" (click)="copyToClipboard(msg.email)" title="Copy email">
-            📋 Copy Email
+            <app-icon name="clipboard"></app-icon> Copy Email
           </button>
         </div>
       </div>
@@ -99,7 +99,7 @@
 
         <div class="card-actions">
           <button class="action-btn" (click)="copyToClipboard(booking.email)" title="Copy email">
-            📋 Copy Email
+            <app-icon name="clipboard"></app-icon> Copy Email
           </button>
         </div>
       </div>

@@ -107,7 +107,7 @@ export class BusinessServicesComponent {
       icon: 'shield',
       title: 'Companies House Director Verification',
       description:
-        'Director Identity Verification services in accordance with Companies House requirements. We help company directors complete the verification process quickly and correctly, ensuring full compliance.',
+        'MNA Accounting provides Director Identity Verification services in accordance with Companies House requirements. We help company directors complete the verification process quickly and correctly, giving businesses confidence that they remain compliant with the latest regulations.',
       features: [
         'Director Identity Verification',
         'Companies House Compliance Guidance',
@@ -120,7 +120,7 @@ export class BusinessServicesComponent {
 
   benefits = [
     'Trusted by contractors and small to medium businesses',
-    'Local expertise with clients across Birmingham, Coventry, Solihull, Warwickshire, Wolverhampton, and the wider West Midlands',
+    'Local expertise with clients across Birmingham, Coventry, Solihull, Warwickshire, Wolverhampton, London, and the wider West Midlands',
     'Available nationwide as your trusted online accountant',
     'Fixed-fee packages with no hidden costs',
     'Friendly, responsive service from a dedicated team',

@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { IconComponent } from '../../components/icon/icon.component';
@@ -11,19 +11,41 @@ import { IconComponent } from '../../components/icon/icon.component';
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
-export class HomeComponent implements OnInit {
-  constructor(private titleService: Title, private metaService: Meta) {}
+export class HomeComponent implements OnInit, AfterViewInit {
+  constructor(
+    private titleService: Title,
+    private metaService: Meta,
+    private elementRef: ElementRef,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
+
+  ngAfterViewInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      setTimeout(() => this.initializeTrustbox(), 100);
+    }
+  }
+
+  private initializeTrustbox(): void {
+    // Trustpilot Review Collector only (free plan). The bootstrap script is
+    // loaded in src/index.html; on SPA navigation, ask it to render the
+    // widget in this component if it is already available.
+    const trustpilot = (window as any).Trustpilot;
+    if (!trustpilot?.loadFromElement) return;
+    this.elementRef.nativeElement
+      .querySelectorAll('.trustpilot-widget')
+      .forEach((el: Element) => trustpilot.loadFromElement(el));
+  }
 
   ngOnInit() {
     // Set the page title and meta description for SEO
     this.titleService.setTitle(
-      'MNA Accounting LTD | Accountants for Small to Medium Businesses in Birmingham, Coventry, Warwickshire, and Beyond – Supporting Clients Locally and Remotely Across the UK'
+      'MNA Accounting LTD | Accountants for Small to Medium Businesses in Birmingham, Coventry, Warwickshire, London, and Beyond – Supporting Clients Locally and Remotely Across the UK'
     );
 
     this.metaService.updateTag({
       name: 'description',
       content:
-        'Trusted accountants serving Birmingham, Coventry, Warwickshire, and beyond. MNA Accounting provides tax, VAT, payroll, and bookkeeping services for small to medium businesses – locally and remotely across the UK.',
+        'Trusted accountants serving Birmingham, Coventry, Warwickshire, London, and beyond. MNA Accounting provides tax, VAT, payroll, and bookkeeping services for small to medium businesses – locally and remotely across the UK.',
     });
   }
 

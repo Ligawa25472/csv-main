@@ -4,6 +4,16 @@ import { FormsModule } from '@angular/forms';
 import { IconComponent } from '../../components/icon/icon.component';
 import { SITE } from '../../core/site.config';
 
+type ContactField = 'name' | 'email' | 'phone' | 'message';
+
+interface ContactApiResponse {
+  success?: boolean;
+  message?: string;
+  error?: string;
+  emailSent?: boolean;
+  customerEmailSent?: boolean;
+}
+
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -14,7 +24,7 @@ import { SITE } from '../../core/site.config';
 export class ContactComponent {
   site = SITE;
 
-  contactForm = {
+  contactForm: Record<ContactField, string> = {
     name: '',
     email: '',
     phone: '',
@@ -24,127 +34,181 @@ export class ContactComponent {
   isSubmitting = false;
   isSubmitted = false;
   isError = false;
+  successMessage = '';
   errorMessage = '';
 
-  onSubmit() {
-    if (this.isFormValid()) {
-      this.isSubmitting = true;
-      this.isError = false;
-      this.errorMessage = '';
+  /** Set on the first submit attempt so every invalid field shows its error. */
+  submitAttempted = false;
+  touched: Record<ContactField, boolean> = {
+    name: false,
+    email: false,
+    phone: false,
+    message: false,
+  };
 
-      // Send email via API endpoint
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(this.contactForm),
-      })
-        .then((response) => {
-          if (!response.ok) {
-            return response.json().then((data: { error?: string }) => {
-              throw new Error(data.error || 'Failed to submit your message.');
-            });
-          }
-          return response.json();
-        })
-        .then(() => {
-          this.isSubmitting = false;
-          this.isSubmitted = true;
-          this.resetForm();
+  private readonly fields: ContactField[] = ['name', 'email', 'phone', 'message'];
 
-          setTimeout(() => {
-            this.isSubmitted = false;
-          }, 5000);
-        })
-        .catch((error: Error) => {
-          this.isSubmitting = false;
-          this.isError = true;
-          this.errorMessage = error.message || 'Sorry, we could not send your message. Please try again or call us directly at 07551 551717.';
-
-          setTimeout(() => {
-            this.isError = false;
-          }, 5000);
-        });
+  fieldError(field: ContactField): string | null {
+    const value = this.contactForm[field].trim();
+    switch (field) {
+      case 'name':
+        return value ? null : 'Please enter your name.';
+      case 'email':
+        if (!value) {
+          return 'Please enter your email address.';
+        }
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+          ? null
+          : 'Please enter a valid email address, e.g. you@example.co.uk.';
+      case 'phone': {
+        if (!value) {
+          return 'Please enter your phone number.';
+        }
+        const digits = value.replace(/\D/g, '');
+        return digits.length >= 10 && digits.length <= 15
+          ? null
+          : 'Please enter a valid phone number (at least 10 digits).';
+      }
+      case 'message':
+        return value ? null : 'Please tell us how we can help you.';
     }
+  }
+
+  showError(field: ContactField): boolean {
+    return (this.touched[field] || this.submitAttempted) && !!this.fieldError(field);
+  }
+
+  markTouched(field: ContactField): void {
+    this.touched[field] = true;
   }
 
   isFormValid(): boolean {
-    if (
-      !this.contactForm.name ||
-      !this.contactForm.email ||
-      !this.contactForm.phone ||
-      !this.contactForm.message
-    ) {
-      return false;
-    }
-
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(this.contactForm.email)) {
-      return false;
-    }
-
-    return true;
+    return this.fields.every((field) => !this.fieldError(field));
   }
 
-  resetForm() {
-    this.contactForm = {
-      name: '',
-      email: '',
-      phone: '',
-      message: '',
-    };
+  async onSubmit(): Promise<void> {
+    if (this.isSubmitting) {
+      return;
+    }
+    this.submitAttempted = true;
+    this.isSubmitted = false;
+    this.isError = false;
+
+    if (!this.isFormValid()) {
+      const firstInvalid = this.fields.find((field) => this.fieldError(field));
+      if (firstInvalid) {
+        document.getElementById(firstInvalid)?.focus();
+      }
+      return;
+    }
+
+    this.isSubmitting = true;
+    this.errorMessage = '';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: this.contactForm.name.trim(),
+          email: this.contactForm.email.trim(),
+          phone: this.contactForm.phone.trim(),
+          message: this.contactForm.message.trim(),
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as ContactApiResponse | null;
+
+      if (!response.ok || !data?.success) {
+        throw new Error(
+          data?.error ||
+            `Sorry, we could not send your message (error ${response.status}). ` +
+              `Please try again or call us directly at ${SITE.phone}.`,
+        );
+      }
+
+      // Show the server's own wording: it only mentions a confirmation
+      // email when one was actually sent.
+      this.successMessage =
+        data.message ||
+        'Your request has been received. We will get back to you within 24 hours.';
+      this.isSubmitted = true;
+      this.resetForm();
+    } catch (error) {
+      this.isError = true;
+      this.errorMessage =
+        error instanceof Error && error.message
+          ? error.message
+          : `Sorry, we could not send your message. Please try again or call us directly at ${SITE.phone}.`;
+    } finally {
+      this.isSubmitting = false;
+    }
+  }
+
+  dismissSuccess(): void {
+    this.isSubmitted = false;
+  }
+
+  dismissError(): void {
+    this.isError = false;
+  }
+
+  resetForm(): void {
+    this.contactForm = { name: '', email: '', phone: '', message: '' };
+    this.touched = { name: false, email: false, phone: false, message: false };
+    this.submitAttempted = false;
   }
 
   contactMethods = [
     {
-      imageUrl: '/images/call-icon.png',
+      icon: 'phone',
       label: 'Call Us',
-      value: '07551 551717',
-      action: 'tel:07551551717',
+      value: SITE.phone,
+      action: SITE.phoneHref,
       description: 'Speak directly with our team',
     },
     {
-      imageUrl: '/images/email-icon.png',
+      icon: 'mail',
       label: 'Email Us',
-      value: 'info@mnaaccounting.co.uk',
-      action: 'mailto:info@mnaaccounting.co.uk',
+      value: SITE.email,
+      action: `mailto:${SITE.email}`,
       description: 'Send us a message anytime',
     },
     {
-      imageUrl: '/images/location-icon.png',
+      icon: 'mapPin',
       label: 'Location',
-      value: 'Birmingham, UK',
+      value: `${SITE.address.locality}, UK`,
       action: '',
-      description: 'Serving West Midlands & Remote',
+      description: 'Serving West Midlands, London & Remote',
     },
   ];
 
   socialLinks = [
     {
       name: 'LinkedIn',
-      handle: '',
-      url: 'https://www.linkedin.com/in/mna-accounting-ltd-406b7936b?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
-      imageUrl: '/images/linkedin-icon.png',
+      handle: 'MNA Accounting LTD',
+      url: SITE.social.linkedin,
+      imageUrl: '/images/social-linkedin.jpg',
     },
     {
       name: 'Instagram',
-      handle: '',
-      url: 'https://www.instagram.com/mnaaccountingltd?igsh=MTB4cm9ucWQxbHBhag%3D%3D&utm_source=qr',
-      imageUrl: '/images/instagram-icon.png',
+      handle: '@MNA accounting LTD',
+      url: SITE.social.instagram,
+      imageUrl: '/images/social-instagram.png',
     },
     {
       name: 'Facebook',
-      handle: '',
-      url: 'https://www.facebook.com/share/14hwqqGV56W/?mibextid=wwXIfr',
-      imageUrl: '/images/facebook-icon.png',
+      handle: 'MNA Accounting LTD',
+      url: SITE.social.facebook,
+      imageUrl: '/images/social-facebook.jpg',
     },
     {
       name: 'WhatsApp',
-      handle: '',
-      url: 'https://wa.me/447551551717',
-      imageUrl: '/images/whatsapp-social.png',
+      handle: SITE.phone,
+      url: SITE.social.whatsapp,
+      // whatsapp-logo.png has a baked-in checkerboard background; this is
+      // the clean familiar WhatsApp logo.
+      imageUrl: '/images/social-whatsapp.png',
     },
   ];
 }

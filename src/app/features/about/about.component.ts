@@ -20,8 +20,6 @@ import { SITE } from '../../core/site.config';
 })
 export class AboutComponent implements AfterViewInit {
   site = SITE;
-  businessUnitId = '689fa533dd17b897f89e2acc';
-  dataToken = '92be7690-1180-46e4-bee7-5524ee38f2c3';
   values = [
     {
       imageUrl:
@@ -87,13 +85,14 @@ export class AboutComponent implements AfterViewInit {
   }
 
   private initializeTrustbox(): void {
-    if (typeof (window as any).Trustpilot !== 'undefined') {
-      const trustboxElement =
-        this.elementRef.nativeElement.querySelector('.trustpilot-widget');
-      if (trustboxElement) {
-        (window as any).Trustpilot.loadFromElement(trustboxElement);
-      }
-    }
+    // Trustpilot Review Collector only (free plan). The bootstrap script is
+    // loaded in src/index.html; on SPA navigation, ask it to render the
+    // widget in this component if it is already available.
+    const trustpilot = (window as any).Trustpilot;
+    if (!trustpilot?.loadFromElement) return;
+    this.elementRef.nativeElement
+      .querySelectorAll('.trustpilot-widget')
+      .forEach((el: Element) => trustpilot.loadFromElement(el));
   }
 
   scrollToContact() {

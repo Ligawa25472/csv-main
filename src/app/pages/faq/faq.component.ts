@@ -42,11 +42,11 @@ export class FaqComponent {
     {
       id: 'lower-fees',
       question: 'With your lower fees, I am worried about the quality of service.',
-      answer: `Not at all. Our lower fees are the result of operating efficiently and keeping overhead costs low, not cutting corners on service quality. MNA Accounting is an AAT Licensed Accountancy Practice led by an ACCA-qualified accountant, and we provide the same core accounting, tax, payroll, and advisory services you would expect from larger firms. We believe professional accounting services should be affordable and accessible to small and medium businesses. You'll receive personalised support, direct access to your accountant, and a service tailored to your specific needs—without paying inflated fees. We believe that by helping businesses thrive, it will enable MNA to also thrive and grow as a business. Many of our clients are pleasantly surprised by the level of support they receive compared to what they were paying elsewhere.`,
+      answer: `Not at all. Our lower fees are the result of operating efficiently and keeping overhead costs low, not cutting corners on service quality. MNA Accounting is an AAT Licensed Accountancy Practice, and we provide the same core accounting, tax, payroll, and advisory services you would expect from larger firms. We believe professional accounting services should be affordable and accessible to small and medium businesses. You'll receive personalised support, direct access to your accountant, and a service tailored to your specific needs—without paying inflated fees. We believe that by helping businesses thrive, it will enable MNA to also thrive and grow as a business. Many of our clients are pleasantly surprised by the level of support they receive compared to what they were paying elsewhere.`,
     },
     {
       id: 'deadlines',
-      question: 'I can&apos;t keep track of my deadline, is this something you can help me with? And will I be charged for this?',
+      question: "I can't keep track of my deadline, is this something you can help me with? And will I be charged for this?",
       answer: `Once we onboard a client, we keep track of all deadlines and send reminders ahead of time, we do not charge for this.`,
     },
     {
