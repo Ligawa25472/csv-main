@@ -518,7 +518,7 @@ app-icon { flex: none; }
   z-index: 0;
   pointer-events: none;
 }
-.bg-image--cover { background-size: cover; background-position: center; }
+.bg-image--cover { background-size: cover; background-position: center 30%; }
 .bg-overlay {
   position: absolute;
   inset: 0;
@@ -891,11 +891,11 @@ section>.container{position:relative;z-index:1}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
 /* Subsection photo banners — customised variants */
 .visual-banner{margin:0 0 clamp(1.8rem,4vw,3rem);position:relative;border-radius:18px;overflow:hidden;box-shadow:none;isolation:isolate}
-.visual-banner img{width:100%;height:clamp(210px,32vw,360px);object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.visual-banner img{width:100%;height:clamp(240px,34vw,380px);object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .visual-banner:hover img{transform:scale(1.06)}
 .visual-banner--right{margin-left:clamp(0px,8vw,120px)}
 .visual-banner--left{margin-right:clamp(0px,8vw,120px)}
-.cta-section .visual-banner img{height:190px}
+.cta-section .visual-banner img{height:220px}
 /* Image-led cards: photo header replaces prominent icon */
 .service-card,.benefit-card,.credential-item,.highlight-card,.feature-card,.software-card,.report-card,.scheme-card,.qualification-card,.contact-method,.review-panel,.process-step,.timeline-item,.value-card,.client-card{
   background:rgba(255,255,255,.72)!important;border:none!important;border-radius:18px!important;
@@ -1009,8 +1009,8 @@ section:not(.hero):not(.cta-dark) .cta-secondary{border-color:#0f766e!important;
 .hero-photo img{height:100%!important;min-height:300px}
 .visual-banner{aspect-ratio:21/9}
 .visual-banner img{height:100%!important}
-.cta-section .visual-banner{aspect-ratio:auto;height:190px}
-.cta-section .visual-banner img{height:190px!important}
+.cta-section .visual-banner{aspect-ratio:auto;height:220px}
+.cta-section .visual-banner img{height:220px!important}
 /* Reveal: content never starts invisible/washed out */
 .js-reveal section:not(.hero),.js-reveal .service-card,.js-reveal .benefit-card,.js-reveal .visual-banner{opacity:1!important;transform:translateY(14px)}
 .js-reveal section.revealed,.js-reveal .service-card.revealed,.js-reveal .benefit-card.revealed,.js-reveal .visual-banner.revealed{opacity:1!important;transform:none;transition:transform .45s cubic-bezier(.22,1,.36,1)}
@@ -1103,4 +1103,36 @@ input,select,textarea{font-size:16px!important} /* prevents iOS focus zoom */
 @media(max-width:768px),(prefers-reduced-motion:reduce){
  .hero-photo,.hero-photo img{animation:none!important}
  .js-reveal .service-card,.js-reveal .benefit-card,.js-reveal .visual-banner{transform:none!important;transition:none!important}
+}
+
+/* ===== Landing hero: photo as full-bleed background (2026-12-24) =====
+   On landing/service heroes with a top photo (.hero-photo or .bg-image),
+   the photo becomes the full-bleed hero background; hero text sits above
+   a dark navy overlay so it stays readable. CSS-only, no markup change.
+   Heroes without a photo keep their existing gradient layout. */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:has(>.container>.hero-photo),.hero:has(>.container>.bg-image){
+  padding:clamp(4.5rem,9vw,7.5rem) 0!important;min-height:min(88vh,760px);
+  display:flex;align-items:center}
+.hero:has(>.container>.hero-photo) .container,.hero:has(>.container>.bg-image) .container{
+  position:static!important;display:block!important;width:100%}
+.hero .hero-photo{position:absolute!important;inset:0;z-index:0;margin:0!important;
+  border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important;
+  overflow:hidden;pointer-events:none}
+.hero .hero-photo img{width:100%;height:100%!important;min-height:100%!important;
+  object-fit:cover;object-position:center 30%;display:block}
+.hero .hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(7,30,51,.92) 0%,rgba(7,30,51,.78) 46%,rgba(12,45,72,.45) 78%,rgba(15,118,110,.35) 100%)}
+.hero .bg-image{position:absolute;inset:0;z-index:0;background-position:center 30%}
+.hero .bg-overlay{z-index:1;background:linear-gradient(100deg,rgba(7,30,51,.92) 0%,rgba(7,30,51,.78) 46%,rgba(12,45,72,.45) 78%,rgba(15,118,110,.35) 100%)!important}
+.hero .hero-content,.hero .hero-aside{position:relative;z-index:2}
+.hero:has(>.container>.hero-photo) .hero-content,.hero:has(>.container>.bg-image) .hero-content{max-width:720px}
+.hero .hero-aside{margin-top:1.75rem;max-width:900px}
+.hero h1,.hero .hero-subtitle,.hero p{color:#fff!important;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+/* Truncation fix: keep heads/subjects in frame on banners */
+.visual-banner img{object-position:center 30%}
+@media(max-width:768px){
+  .hero:has(>.container>.hero-photo),.hero:has(>.container>.bg-image){min-height:0;padding:3.5rem 0!important}
+  .hero .hero-photo::after,.hero .bg-overlay{background:linear-gradient(180deg,rgba(7,30,51,.88) 0%,rgba(7,30,51,.72) 60%,rgba(12,45,72,.55) 100%)!important}
+  .hero .hero-content{max-width:100%}
 }

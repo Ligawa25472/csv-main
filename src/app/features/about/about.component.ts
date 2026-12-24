@@ -23,7 +23,7 @@ export class AboutComponent implements AfterViewInit {
   values = [
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-941729686-612x612.jpg',
+        'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=80&auto=format&fit=crop',
       title: 'Affordability',
       description: 'Transparent pricing with no hidden fees.',
     },
@@ -42,7 +42,7 @@ export class AboutComponent implements AfterViewInit {
     },
     {
       imageUrl:
-        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1338373163-612x612.jpg',
+        'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80&auto=format&fit=crop',
       title: 'Personal Service',
       description: "You'll always deal with someone who knows your business.",
     },
