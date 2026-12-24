@@ -452,10 +452,19 @@
 
 .social-icon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
-  color: var(--brand);
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  color: #ffffff;
 }
-.social-icon svg { width: 26px; height: 26px; display: block; }
+.social-icon svg { width: 22px; height: 22px; display: block; }
+.social-icon--linkedin { background: #0a66c2; }
+.social-icon--instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.social-icon--facebook { background: #1877f2; }
+.social-icon--whatsapp { background: #25d366; }
 
 .social-info {
   min-width: 0;
