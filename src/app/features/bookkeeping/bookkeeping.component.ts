@@ -19,13 +19,13 @@ export class BookkeepingComponent {
         'We track income, expenses, and bank activity to keep your records up to date.',
     },
     {
-      icon: 'coins',
+      icon: 'pound',
       title: 'Bank Reconciliation & Expense Tracking',
       description:
         'We ensure your accounts match your bank statements and help you monitor spending.',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Monthly Reports & Cash Flow Summaries',
       description:
         'Get clear insights into your financial health with regular reporting.',
@@ -46,9 +46,9 @@ export class BookkeepingComponent {
 
   softwarePlatforms = [
     { name: 'Xero', icon: 'diamond' },
-    { name: 'QuickBooks', icon: 'chart' },
+    { name: 'QuickBooks', icon: 'fileText' },
     { name: 'FreeAgent', icon: 'briefcase' },
-    { name: 'Sage', icon: 'trending' },
+    { name: 'Sage', icon: 'target' },
   ];
 
   benefits = [

@@ -19,7 +19,7 @@ export class CorporationTaxComponent {
         'We handle all the paperwork to register your business for Corporation Tax with HMRC.',
     },
     {
-      icon: 'coins',
+      icon: 'pound',
       title: 'Accurate Profit Calculations',
       description:
         'After preparing your company accounts, we calculate your Corporation Tax liability using expert knowledge and up-to-date tax rules.',
@@ -31,7 +31,7 @@ export class CorporationTaxComponent {
         'We ensure your business claims all eligible tax reliefs and expenses to minimise your tax bill.',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Proactive Tax Advice',
       description:
         "Beyond compliance, we offer strategic tax planning to help you pay only what's necessary — and nothing more.",

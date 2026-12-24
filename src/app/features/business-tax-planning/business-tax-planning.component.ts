@@ -25,7 +25,7 @@ export class BusinessTaxPlanningComponent {
         "We ensure you're claiming all eligible deductions, reliefs, and allowances to minimise your tax burden.",
     },
     {
-      icon: 'coins',
+      icon: 'pound',
       title: 'Planning for Dividends & Director Salaries',
       description:
         'We help you structure income in the most tax-efficient way, balancing salary, dividends, and benefits.',
@@ -64,7 +64,7 @@ export class BusinessTaxPlanningComponent {
         'Structure remuneration packages efficiently to minimize PAYE and NI contributions',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Capital Allowances',
       description:
         'Maximize capital allowances and reliefs on business assets and equipment',

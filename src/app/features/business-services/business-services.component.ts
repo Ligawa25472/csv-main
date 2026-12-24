@@ -65,7 +65,7 @@ export class BusinessServicesComponent {
       link: '/business/bookkeeping',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Year End Accounts',
       description:
         'Accurate year-end accounts prepared with precision and clarity to keep you compliant and informed.',
@@ -78,7 +78,7 @@ export class BusinessServicesComponent {
       link: '/business/year-end-accounts',
     },
     {
-      icon: 'trending',
+      icon: 'target',
       title: 'Management Accounts',
       description:
         'Insightful management accounts for smarter business decisions with timely, tailored reports.',

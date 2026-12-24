@@ -23,26 +23,26 @@ export class AboutComponent implements AfterViewInit {
   values = [
     {
       imageUrl:
-        'https://images.unsplash.com/photo-1574607383476-f517f260d30b?w=900&q=80&auto=format&fit=crop',
+        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-941729686-612x612.jpg',
       title: 'Affordability',
       description: 'Transparent pricing with no hidden fees.',
     },
     {
       imageUrl:
-        'https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=900&q=80&auto=format&fit=crop',
+        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1311977471-612x612.jpg',
       title: 'Growth-Focused Advice',
       description: 'We go beyond compliance to help you grow.',
     },
     {
       imageUrl:
-        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=900&q=80&auto=format&fit=crop',
+        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1338373163-612x612.jpg',
       title: 'Local Expertise',
       description:
         'Deep understanding of the West Midlands business landscape.',
     },
     {
       imageUrl:
-        'https://images.unsplash.com/photo-1462899006636-339e08d1844e?w=900&q=80&auto=format&fit=crop',
+        'https://s7nje1ay02rvfkep.public.blob.vercel-storage.com/istockphoto-1338373163-612x612.jpg',
       title: 'Personal Service',
       description: "You'll always deal with someone who knows your business.",
     },
@@ -65,7 +65,7 @@ export class AboutComponent implements AfterViewInit {
       description: 'Specialist support for independent professionals',
     },
     {
-      icon: 'trendingUp',
+      icon: 'target',
       title: 'Startups & Growing Companies',
       description: 'Flexible services that scale with your business',
     },
