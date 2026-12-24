@@ -634,16 +634,6 @@
   .hero-subtitle { font-size: 1rem; }
 }
 
-/* Hero balance: factual aside fills the right half on desktop */
-.hero-aside { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.25); display: grid; gap: 1rem; position: relative; z-index: 2; }
-.hero-aside div { display: grid; gap: 0.15rem; }
-.hero-aside span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #b9c9d8; }
-.hero-aside strong, .hero-aside a { color: #ffffff; font-size: 1rem; font-weight: 600; line-height: 1.45; }
-.hero-aside a { text-decoration: underline; text-underline-offset: 3px; width: fit-content; display: inline-flex; align-items: center; min-height: 32px; }
-@media (min-width: 1024px) {
-  .hero .container { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr); gap: 4rem; align-items: center; }
-  .hero-aside { margin-top: 0; padding: 0.25rem 0 0.25rem 2rem; border-top: none; border-left: 1px solid rgba(255,255,255,0.25); }
-}
 
 /* Explicit icon sizes (app-icon host is 1em, so parent font-size set the size) */
 .client-icon { font-size: 1rem; }
