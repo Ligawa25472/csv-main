@@ -113,7 +113,7 @@
 }
 .credentials-list strong { color: var(--white); font-weight: 600; }
 .credentials-list app-icon {
-  width: 16px; height: 16px; flex: none; margin-top: 3px; color: #e8c39a;
+  width: 16px; height: 16px; flex: none; margin-top: 3px; color: #7dd3fc;
 }
 
 /* ---- Copyright ---- */
