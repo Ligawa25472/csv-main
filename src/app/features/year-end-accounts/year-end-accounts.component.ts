@@ -13,7 +13,7 @@ import { IconComponent } from '../../components/icon/icon.component';
 export class YearEndAccountsComponent {
   services = [
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Annual Financial Statement Preparation',
       description:
         'We will compile your profit and loss, balance sheet, and supporting notes in line with UK accounting standards.',

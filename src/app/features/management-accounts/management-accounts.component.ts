@@ -13,7 +13,7 @@ import { IconComponent } from '../../components/icon/icon.component';
 export class ManagementAccountsComponent {
   services = [
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Monthly or Quarterly Management Accounts',
       description:
         'Regular reporting tailored to your business needs, including profit and loss, balance sheets, and cash flow summaries.',
@@ -25,7 +25,7 @@ export class ManagementAccountsComponent {
         'We highlight key trends, variances, and opportunities to help you stay in control of your finances.',
     },
     {
-      icon: 'trending',
+      icon: 'target',
       title: 'Budgeting & Forecasting Support',
       description:
         'We help you set realistic budgets and financial forecasts to guide your business strategy.',
@@ -51,7 +51,7 @@ export class ManagementAccountsComponent {
       ],
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Quarterly Reports',
       description:
         'Comprehensive quarterly reviews perfect for established businesses with stable operations',

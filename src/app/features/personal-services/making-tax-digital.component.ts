@@ -43,7 +43,7 @@ export class MakingTaxDigitalComponent {
       description: 'Dedicated support to help you maintain compliance and optimise your tax position.',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       title: 'Xero, QuickBooks and cloud accounting assistance',
       description: 'Hands-on help with Xero, QuickBooks and other cloud accounting software, from setup to everyday use.',
     },
@@ -51,7 +51,7 @@ export class MakingTaxDigitalComponent {
 
   softwarePlatforms = [
     { name: 'Xero', icon: 'diamond' },
-    { name: 'QuickBooks', icon: 'chart' },
+    { name: 'QuickBooks', icon: 'fileText' },
     { name: 'Cloud accounting', icon: 'cloud' },
   ];
 

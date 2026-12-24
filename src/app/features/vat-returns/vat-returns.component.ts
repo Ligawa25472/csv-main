@@ -25,7 +25,7 @@ export class VatReturnsComponent {
         'We prepare and file your VAT returns accurately and on time, ensuring you meet all HMRC deadlines and avoid penalties.',
     },
     {
-      icon: 'coins',
+      icon: 'pound',
       title: 'Advice on VAT Reclaims & Deductions',
       description:
         "We identify opportunities to reclaim VAT on eligible expenses and ensure you're not overpaying.",

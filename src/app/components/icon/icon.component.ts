@@ -12,7 +12,7 @@ const EMOJI_ICON_MAP: IconPaths = {
   '📞': 'phone',
   '✉️': 'mail',
   '📧': 'mail',
-  '📊': 'chart',
+  '📊': 'fileText',
   '📈': 'trending',
   '📅': 'calendar',
   '💼': 'briefcase',

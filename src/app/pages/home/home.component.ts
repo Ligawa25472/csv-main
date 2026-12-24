@@ -79,7 +79,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       link: '/business/vat-returns',
     },
     {
-      icon: 'chart',
+      icon: 'fileText',
       name: 'Management Accounts',
       description: 'Financial reporting and business performance analysis',
       link: '/business/management-accounts',
