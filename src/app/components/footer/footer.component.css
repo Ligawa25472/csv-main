@@ -1,7 +1,9 @@
-/* Footer: open layout, four columns, one consultation CTA row,
-   credentials and copyright. No boxed panels, minimal dividers. */
+/* Footer: solid navy, four organised columns, one consultation CTA row,
+   a compact credentials strip and a clean copyright line. Hairline
+   dividers only — no boxed panels (reduced-frames direction). */
 .footer {
   background: var(--brand);
+  border-top: 1px solid rgba(255, 255, 255, 0.16); /* separates dark CTA sections above */
   color: rgba(255, 255, 255, 0.88);
   /* Bottom clearance at every width so the fixed WhatsApp button
      never covers footer content at page end. */
@@ -46,7 +48,11 @@
   color: var(--white);
   transition: background-color var(--transition-fast);
 }
-.footer-social a:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+.footer-social a:hover { filter: brightness(1.12); text-decoration: none; }
+.footer-social .social-linkedin { background: #0a66c2; }
+.footer-social .social-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.footer-social .social-facebook { background: #1877f2; }
+.footer-social .social-whatsapp { background: #25d366; }
 .footer-social svg { width: 20px; height: 20px; display: block; }
 .footer-social .social-facebook svg { width: 22px; height: 22px; } /* narrower glyph, optically matched */
 
@@ -88,6 +94,7 @@
 /* ---- Credentials strip ---- */
 .footer-credentials {
   padding: var(--spacing-8) 0 var(--spacing-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 .credentials-title {
   margin: 0 0 var(--spacing-4);
@@ -111,7 +118,8 @@
 
 /* ---- Copyright ---- */
 .footer-copyright-section {
-  padding-top: var(--spacing-4);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 .footer-copyright { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: 0.875rem; }
 
