@@ -939,7 +939,7 @@ section:not(.hero):not(.cta-dark) .cta-secondary{border-color:#0f766e!important;
 /* Footer: clean and open, normal-size colour social icons */
 .footer{background:radial-gradient(circle at 90% 0%,rgba(245,158,11,.5),transparent 32%),radial-gradient(circle at 5% 100%,rgba(20,184,166,.5),transparent 36%),linear-gradient(135deg,#071e33,#0c2d48 52%,#115e59)!important}
 .footer-logo{flex-direction:column!important;align-items:flex-start!important;gap:20px!important}
-.site-logo--footer{height:76px!important;background:rgba(255,255,255,.94);border-radius:14px;padding:6px}
+.site-logo--footer{height:76px!important;background:transparent;border:none;border-radius:0;padding:0;box-shadow:none}
 .footer-social{gap:10px!important;margin-top:2px}
 .footer-social a{width:38px!important;height:38px!important;min-width:38px;border-radius:10px!important;display:grid!important;place-items:center;color:#fff!important;box-shadow:none;transition:transform var(--transition-base)}
 .footer-social a:hover{transform:translateY(-3px);box-shadow:none;text-decoration:none}
